@@ -848,13 +848,58 @@
 }
 
 .metro-animate-tile {
-  animation: metro-tile-in 420ms var(--metro-ease) both;
+  animation: metro-tile-in 480ms var(--metro-ease) both;
 }
-.metro-animate-tile:nth-child(2) { animation-delay: 45ms; }
-.metro-animate-tile:nth-child(3) { animation-delay: 90ms; }
-.metro-animate-tile:nth-child(4) { animation-delay: 135ms; }
-.metro-animate-tile:nth-child(5) { animation-delay: 180ms; }
-.metro-animate-tile:nth-child(6) { animation-delay: 225ms; }
+.metro-animate-tile:nth-child(2) { animation-delay: 55ms; }
+.metro-animate-tile:nth-child(3) { animation-delay: 110ms; }
+.metro-animate-tile:nth-child(4) { animation-delay: 165ms; }
+.metro-animate-tile:nth-child(5) { animation-delay: 220ms; }
+.metro-animate-tile:nth-child(6) { animation-delay: 275ms; }
+.metro-animate-tile:nth-child(7) { animation-delay: 330ms; }
+.metro-animate-tile:nth-child(8) { animation-delay: 385ms; }
+.metro-animate-tile:nth-child(9) { animation-delay: 440ms; }
+.metro-animate-tile:nth-child(10) { animation-delay: 495ms; }
+
+/* Authentic Windows 8 Live Tile Auto-Peek (cycles every 6s) */
+@keyframes metro-live-peek {
+  0%, 38% { transform: translateY(0); }
+  48%, 86% { transform: translateY(-100%); }
+  96%, 100% { transform: translateY(0); }
+}
+.metro-tile-live-peek .metro-tile-peek-inner {
+  animation: metro-live-peek 6.5s var(--metro-ease) infinite;
+}
+.metro-tile-live-peek:hover .metro-tile-peek-inner {
+  animation-play-state: paused;
+  transform: translateY(-100%);
+}
+
+/* Edit Mode Tile Jiggle (Windows Phone / Start screen customize mode) */
+@keyframes metro-jiggle {
+  0%, 100% { transform: rotate(-0.7deg); }
+  50% { transform: rotate(0.7deg); }
+}
+.metro-tile-jiggle {
+  animation: metro-jiggle 280ms ease-in-out infinite;
+}
+
+/* Subtle Attention Glow for Alert/Hot Live Tile */
+@keyframes metro-hot-shimmer {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.09); }
+}
+.metro-tile-pulse {
+  animation: metro-hot-shimmer 2.8s ease-in-out infinite;
+}
+
+/* Subtle Ambient Float for Weather / Accent Icons */
+@keyframes metro-icon-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+.metro-icon-float {
+  animation: metro-icon-float 3.2s ease-in-out infinite;
+}
 
 /* Iconic Windows Metro Sweeping 5-Dot Progress Indicator */
 @keyframes metro-dot-sweep {
@@ -950,7 +995,11 @@
   .metro-dropdown,
   .metro-modal,
   .metro-progress-dots span,
-  .metro-wave-bar {
+  .metro-wave-bar,
+  .metro-tile-live-peek .metro-tile-peek-inner,
+  .metro-tile-jiggle,
+  .metro-tile-pulse,
+  .metro-icon-float {
     animation: none !important;
   }
   .metro-tile,

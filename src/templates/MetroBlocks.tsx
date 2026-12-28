@@ -95,7 +95,7 @@ export const WindowsStartScreenBlock: React.FC<{ onToast: (msg: string) => void 
         {/* Wide Hero Audio Tile */}
         <Tile
           variant="accent"
-          className={`col-span-2 row-span-2 p-5 metro-animate-tile cursor-pointer ${editMode ? 'ring-2 ring-white/70 border-dashed' : ''}`}
+          className={`col-span-2 row-span-2 p-5 metro-animate-tile cursor-pointer ${editMode ? 'metro-tile-jiggle ring-2 ring-white/70 border-dashed' : ''}`}
           onClick={() => setPlaying((p) => !p)}
         >
           <div className="flex items-center justify-between text-xs text-white/85">
@@ -115,10 +115,10 @@ export const WindowsStartScreenBlock: React.FC<{ onToast: (msg: string) => void 
           </div>
         </Tile>
 
-        {/* Live Tile Peek: Mail */}
+        {/* Live Tile Peek: Mail (auto-cycles + hover) */}
         <Tile
           variant="deep"
-          className={`col-span-2 row-span-1 p-4 metro-animate-tile metro-tile-peek cursor-pointer ${editMode ? 'ring-2 ring-white/50' : ''}`}
+          className={`col-span-2 row-span-1 p-4 metro-animate-tile metro-tile-peek metro-tile-live-peek cursor-pointer ${editMode ? 'metro-tile-jiggle ring-2 ring-white/50' : ''}`}
           onClick={() => onToast('Opened Mail (4 unread).')}
         >
           <div className="metro-tile-peek-inner h-full flex flex-col justify-between">
@@ -142,12 +142,12 @@ export const WindowsStartScreenBlock: React.FC<{ onToast: (msg: string) => void 
         {/* Weather Tile */}
         <Tile
           variant="glass"
-          className="col-span-1 row-span-1 p-4 metro-animate-tile cursor-pointer"
+          className={`col-span-1 row-span-1 p-4 metro-animate-tile cursor-pointer ${editMode ? 'metro-tile-jiggle' : ''}`}
           onClick={() => onToast('Weather updated: 29°C Jakarta.')}
         >
           <div className="flex items-start justify-between">
             <span className="text-2xl font-light text-[var(--ink)]">29°</span>
-            <IconSpark size={16} className="text-[var(--accent)]" />
+            <IconSpark size={16} className="text-[var(--accent)] metro-icon-float" />
           </div>
           <div className="text-xs text-[var(--ink-2)]">Jakarta</div>
         </Tile>
@@ -155,7 +155,7 @@ export const WindowsStartScreenBlock: React.FC<{ onToast: (msg: string) => void 
         {/* Tasks Count Tile */}
         <Tile
           variant="surface"
-          className="col-span-1 row-span-1 p-4 metro-animate-tile cursor-pointer"
+          className={`col-span-1 row-span-1 p-4 metro-animate-tile cursor-pointer ${editMode ? 'metro-tile-jiggle' : ''}`}
           onClick={() => onToast('6 tasks remaining today.')}
         >
           <div className="flex items-start justify-between">
@@ -181,7 +181,7 @@ export const WindowsStartScreenBlock: React.FC<{ onToast: (msg: string) => void 
         {/* Alert Approvals Tile */}
         <Tile
           variant="hot"
-          className="col-span-2 row-span-1 !flex-row items-center justify-between p-4 metro-animate-tile cursor-pointer"
+          className={`col-span-2 row-span-1 !flex-row items-center justify-between p-4 metro-animate-tile metro-tile-pulse cursor-pointer ${editMode ? 'metro-tile-jiggle' : ''}`}
           onClick={() => onToast('2 drafted emails waiting for your OK.')}
         >
           <div className="flex items-center gap-3">
@@ -199,7 +199,7 @@ export const WindowsStartScreenBlock: React.FC<{ onToast: (msg: string) => void 
         {/* Small Utility Tiles Row */}
         <Tile
           variant="surface"
-          className="col-span-1 row-span-1 p-3.5 metro-animate-tile cursor-pointer"
+          className={`col-span-1 row-span-1 p-3.5 metro-animate-tile cursor-pointer ${editMode ? 'metro-tile-jiggle' : ''}`}
           onClick={() => onToast('Opened Settings.')}
         >
           <IconSettings size={20} className="text-[var(--ink-2)]" />
@@ -208,16 +208,16 @@ export const WindowsStartScreenBlock: React.FC<{ onToast: (msg: string) => void 
 
         <Tile
           variant="glass"
-          className="col-span-1 row-span-1 p-3.5 metro-animate-tile cursor-pointer"
+          className={`col-span-1 row-span-1 p-3.5 metro-animate-tile cursor-pointer ${editMode ? 'metro-tile-jiggle' : ''}`}
           onClick={() => onToast('Opened Scheduled tasks.')}
         >
-          <IconClock size={20} className="text-[var(--accent)]" />
+          <IconClock size={20} className="text-[var(--accent)] metro-icon-float" />
           <span className="text-xs font-medium text-[var(--ink)]">Routines</span>
         </Tile>
 
         <Tile
           variant="accent"
-          className="col-span-2 row-span-1 !flex-row items-center justify-between p-4 metro-animate-tile cursor-pointer"
+          className={`col-span-2 row-span-1 !flex-row items-center justify-between p-4 metro-animate-tile cursor-pointer ${editMode ? 'metro-tile-jiggle' : ''}`}
           onClick={() => onToast('All components ready to copy.')}
         >
           <div className="flex items-center gap-3">
