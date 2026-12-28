@@ -1361,24 +1361,77 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
     reactCode: `import { SettingsPanelBlock } from './templates/MetroBlocks';
 
 <SettingsPanelBlock onToast={(msg) => console.log(msg)} />`,
-    htmlCode: `<div class="metro-card overflow-hidden grid md:grid-cols-12 min-h-[360px]">
-  <aside class="md:col-span-4 border-r border-[var(--line)] bg-[var(--surface)] p-4 space-y-1">
+    htmlCode: `<div class="metro-card overflow-hidden grid md:grid-cols-12 min-h-[380px]">
+  <!-- Left Control Center Sidebar -->
+  <aside class="md:col-span-4 border-b md:border-b-0 md:border-r border-[var(--line)] bg-[var(--surface)] p-4 space-y-1">
     <div class="metro-eyebrow px-2.5 mb-2">Control Center</div>
-    <button type="button" class="metro-nav-row" data-active="true"><span>Display &amp; Glass</span></button>
-    <button type="button" class="metro-nav-row"><span>Privacy &amp; Approvals</span></button>
+    <button type="button" class="metro-nav-row" data-active="true" data-metro-group="cfg" data-metro-tab="display">
+      <span>Display &amp; Glass</span>
+    </button>
+    <button type="button" class="metro-nav-row" data-metro-group="cfg" data-metro-tab="privacy">
+      <span>Privacy &amp; Approvals</span>
+    </button>
   </aside>
-  <div class="md:col-span-8 p-6 bg-[var(--bg)] space-y-5">
-    <div class="space-y-2">
-      <div class="flex justify-between text-xs font-medium"><span>Backdrop blur</span><span id="cfg-blur" class="font-mono">18px</span></div>
-      <input type="range" class="metro-slider" min="0" max="32" value="18" data-slider-target="cfg-blur" data-slider-unit="px" />
+
+  <!-- Right Panel Content -->
+  <div class="md:col-span-8 p-5 sm:p-6 bg-[var(--bg)] flex flex-col justify-between gap-6">
+    <!-- Tab 1: Display & Glass -->
+    <div data-metro-panel-group="cfg" data-metro-panel="display" class="space-y-5">
+      <div>
+        <h3 class="text-xl font-light text-[var(--ink)]">Display &amp; Glass</h3>
+        <p class="text-xs text-[var(--ink-3)] mt-0.5">Tune frosted blur strength and surface opacity in real time.</p>
+      </div>
+      <div class="space-y-2">
+        <div class="flex justify-between text-xs font-medium"><span>Backdrop blur</span><span id="cfg-blur" class="font-mono text-[var(--ink-3)]">18px</span></div>
+        <input type="range" class="metro-slider" min="0" max="32" value="18" data-slider-target="cfg-blur" data-slider-unit="px" />
+      </div>
+      <div class="space-y-2">
+        <div class="flex justify-between text-xs font-medium"><span>Glass surface opacity</span><span id="cfg-op" class="font-mono text-[var(--ink-3)]">60%</span></div>
+        <input type="range" class="metro-slider" min="20" max="100" value="60" data-slider-target="cfg-op" data-slider-unit="%" />
+      </div>
+      <div class="relative overflow-hidden rounded-[var(--r-page)] border border-[var(--line)] p-4">
+        <div class="pointer-events-none absolute -top-6 left-10 w-36 h-36 rounded-full opacity-55 blur-xl" style="background:var(--accent)"></div>
+        <div class="relative z-10 p-3 rounded-[var(--r-page)] border border-[var(--line)] metro-glass text-xs font-medium">
+          Live glass preview · blur(18px) · opacity 60%
+        </div>
+      </div>
     </div>
-    <div class="space-y-2">
-      <div class="flex justify-between text-xs font-medium"><span>Glass surface opacity</span><span id="cfg-op" class="font-mono">60%</span></div>
-      <input type="range" class="metro-slider" min="20" max="100" value="60" data-slider-target="cfg-op" data-slider-unit="%" />
+
+    <!-- Tab 2: Privacy & Approvals -->
+    <div data-metro-panel-group="cfg" data-metro-panel="privacy" hidden class="space-y-4">
+      <div>
+        <h3 class="text-xl font-light text-[var(--ink)]">Privacy &amp; Approvals</h3>
+        <p class="text-xs text-[var(--ink-3)] mt-0.5">Control default rules for connected apps and outgoing drafts.</p>
+      </div>
+      <div class="space-y-1.5">
+        <label class="text-xs font-semibold">Workspace owner email</label>
+        <input type="email" class="metro-input" value="sbfatur@gmail.com" />
+      </div>
+      <div class="space-y-1.5">
+        <label class="text-xs font-semibold">Default permission mode</label>
+        <select class="metro-select">
+          <option selected>Ask first</option>
+          <option>Read only</option>
+          <option>Read and write</option>
+        </select>
+      </div>
+      <div class="flex flex-col gap-2.5 pt-1">
+        <label class="inline-flex items-center gap-2 text-sm cursor-pointer">
+          <input type="checkbox" class="metro-checkbox" checked />
+          <span>Require approval before sending emails</span>
+        </label>
+        <label class="inline-flex items-center gap-2.5 cursor-pointer">
+          <button type="button" role="switch" aria-checked="true" data-checked="true" class="metro-switch">
+            <span class="metro-switch-thumb"></span>
+          </button>
+          <span class="text-sm font-medium">Auto-save drafts locally</span>
+        </label>
+      </div>
     </div>
+
     <div class="flex justify-end gap-2 pt-3 border-t border-[var(--line)]">
-      <button type="button" class="metro-btn metro-btn-secondary !py-1.5 !px-3 !text-xs">Reset</button>
-      <button type="button" class="metro-btn metro-btn-primary !py-1.5 !px-3 !text-xs" onclick="MetroUI.toast('Settings saved!')">Save changes</button>
+      <button type="button" class="metro-btn metro-btn-secondary !py-1.5 !px-3 !text-xs" onclick="MetroUI.toast('Changes discarded.')">Reset</button>
+      <button type="button" class="metro-btn metro-btn-primary !py-1.5 !px-3 !text-xs" onclick="MetroUI.toast('Settings saved to local workspace.')">Save changes</button>
     </div>
   </div>
 </div>`,
@@ -1399,31 +1452,112 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
 
 <CatchupDemo onToast={(msg) => console.log(msg)} />`,
     htmlCode: `<div class="metro-card overflow-hidden">
-  <div class="bg-[#10213c] text-[#d8e3f5] text-xs font-medium text-center py-1.5">
+  <div class="bg-[#10213c] text-[#d8e3f5] text-[0.72rem] font-medium text-center py-1.5">
     Fictional data · Simulated actions
   </div>
-  <div class="p-5 bg-[var(--bg)] space-y-4">
-    <div class="flex justify-end">
-      <div class="bg-[var(--accent)] text-white text-sm font-medium px-4 py-2.5 rounded-[var(--r-page)] max-w-md">
-        Find important emails and prepare replies for my approval.
-      </div>
-    </div>
-    <div class="metro-approval-card p-5" data-status="pending">
-      <div class="flex items-start justify-between gap-2 mb-3">
-        <div>
-          <h4 class="font-semibold">Send email</h4>
-          <p class="text-xs text-[var(--ink-3)]">From you@example.com · Ask first</p>
+
+  <div class="flex min-h-[560px] relative bg-[var(--bg)]">
+    <!-- Left Sidebar -->
+    <aside class="hidden lg:flex w-60 shrink-0 flex-col border-r border-[var(--line)] bg-[var(--surface)] p-3 gap-2">
+      <div class="font-semibold text-sm px-1 py-1">Metro App</div>
+      <button type="button" data-open-modal="search-modal"
+        class="w-full flex items-center justify-between px-3 py-2 rounded-[var(--r-page)] bg-[var(--sunken)]/70 border border-[var(--line)] text-sm text-[var(--ink-3)]">
+        <span>Search</span><kbd class="metro-kbd">Ctrl K</kbd>
+      </button>
+      <button type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-[var(--r-page)] bg-[var(--tile-hot)] text-white text-sm font-semibold">
+        <span>2 waiting for you</span><span>→</span>
+      </button>
+      <nav class="flex flex-col gap-0.5 mt-1 text-sm">
+        <button type="button" class="metro-nav-row"><span>Start</span></button>
+        <div class="metro-eyebrow px-2.5 pt-3 pb-1">Projects</div>
+        <button type="button" class="metro-nav-row"><span>Launch</span></button>
+        <button type="button" class="metro-nav-row"><span>Inbox podcast</span></button>
+        <div class="metro-eyebrow px-2.5 pt-3 pb-1">Scheduled</div>
+        <button type="button" class="metro-nav-row"><span>Scheduled tasks</span><span class="metro-badge metro-badge-neutral !py-0.5 !px-1.5 !text-[0.68rem]">2</span></button>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0 relative">
+      <div class="px-5 border-b border-[var(--line)] bg-[var(--surface)]/80">
+        <div class="metro-tabs !border-b-0" role="tablist">
+          <button type="button" class="metro-tab" aria-selected="false">start</button>
+          <button type="button" class="metro-tab" aria-selected="false">brief</button>
+          <button type="button" class="metro-tab" aria-selected="false">podcast</button>
+          <button type="button" class="metro-tab" aria-selected="true">approvals <span class="ml-1 text-xs text-[var(--ink-3)]">2</span></button>
         </div>
-        <span class="metro-badge metro-badge-hot" data-approval-badge>Needs your OK</span>
       </div>
-      <div class="rounded-[var(--r-page)] bg-[var(--sunken)] border border-[var(--line)] p-3 text-sm mb-4">
-        Confirming we moved the beta launch target to March 9.
+
+      <div class="flex-1 overflow-y-auto metro-scroll p-5 pb-24 space-y-4">
+        <div class="flex justify-end">
+          <div class="bg-[var(--accent)] text-white text-sm font-medium px-4 py-2.5 rounded-[var(--r-page)] max-w-md">
+            Find important emails and prepare replies for my approval.
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="metro-card px-3.5 py-2.5 flex items-center justify-between text-sm">
+            <span><strong>Gmail</strong> · Triaged 14 overnight emails</span>
+            <span class="text-[var(--ok)]">✓</span>
+          </div>
+          <div class="metro-card px-3.5 py-2.5 flex items-center justify-between text-sm">
+            <span><strong>Drafts</strong> · Prepared 2 concise replies (Ask first)</span>
+            <span class="text-[var(--ok)]">✓</span>
+          </div>
+        </div>
+
+        <!-- Approval Card 1 -->
+        <div class="metro-approval-card p-5" data-status="pending">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div><h4 class="font-semibold">Send email</h4><p class="text-xs text-[var(--ink-3)]">From you@example.com · Ask first</p></div>
+            <span class="metro-badge metro-badge-hot" data-approval-badge>Needs your OK</span>
+          </div>
+          <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs mb-3">
+            <dt class="text-[var(--ink-3)] font-medium">To</dt><dd>maya.patel@northwind.example</dd>
+            <dt class="text-[var(--ink-3)] font-medium">Subject</dt><dd>Re: Beta timeline shift to March 9</dd>
+          </dl>
+          <div class="rounded-[var(--r-page)] bg-[var(--sunken)] border border-[var(--line)] p-3 text-sm mb-4">
+            Hi Maya — confirming we've moved the beta launch target to March 9 so the onboarding checklist finishes cleanly.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="metro-btn metro-btn-primary !py-1.5 !px-3 !text-xs" data-approval-action="approve">Send</button>
+            <button type="button" class="metro-btn metro-btn-secondary !py-1.5 !px-3 !text-xs" data-approval-action="hold">Ask for changes</button>
+            <button type="button" class="metro-btn metro-btn-ghost !py-1.5 !px-3 !text-xs" data-approval-action="reject">Don't send</button>
+          </div>
+        </div>
+
+        <!-- Approval Card 2 -->
+        <div class="metro-approval-card p-5" data-status="pending">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div><h4 class="font-semibold">Send email</h4><p class="text-xs text-[var(--ink-3)]">From you@example.com · Ask first</p></div>
+            <span class="metro-badge metro-badge-hot" data-approval-badge>Needs your OK</span>
+          </div>
+          <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs mb-3">
+            <dt class="text-[var(--ink-3)] font-medium">To</dt><dd>david.chen@acme.example</dd>
+            <dt class="text-[var(--ink-3)] font-medium">Subject</dt><dd>Re: Q1 design review notes</dd>
+          </dl>
+          <div class="rounded-[var(--r-page)] bg-[var(--sunken)] border border-[var(--line)] p-3 text-sm mb-4">
+            Thanks David! Attached are the two open questions on Flat 3D tile contrast in dark mode.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="metro-btn metro-btn-primary !py-1.5 !px-3 !text-xs" data-approval-action="approve">Send</button>
+            <button type="button" class="metro-btn metro-btn-secondary !py-1.5 !px-3 !text-xs" data-approval-action="hold">Ask for changes</button>
+            <button type="button" class="metro-btn metro-btn-ghost !py-1.5 !px-3 !text-xs" data-approval-action="reject">Don't send</button>
+          </div>
+        </div>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <button type="button" class="metro-btn metro-btn-primary !py-1.5 !px-3 !text-xs" data-approval-action="approve">Send</button>
-        <button type="button" class="metro-btn metro-btn-secondary !py-1.5 !px-3 !text-xs" data-approval-action="hold">Ask for changes</button>
-        <button type="button" class="metro-btn metro-btn-ghost !py-1.5 !px-3 !text-xs" data-approval-action="reject">Don't send</button>
-      </div>
+
+      <!-- Floating Glass Composer -->
+      <form class="absolute left-3 right-3 bottom-3 metro-float px-3 py-2 flex items-center gap-2"
+        onsubmit="event.preventDefault(); MetroUI.toast('Sent (simulated preview).');">
+        <input type="text" placeholder="Ask Metro anything..." class="flex-1 min-w-0 bg-transparent border-0 outline-none text-sm" />
+        <select class="metro-select !w-40 !py-1.5 !text-xs !bg-transparent hidden sm:block">
+          <option>OpenRouter (ZDR)</option>
+          <option>Claude Sonnet 4.6</option>
+          <option>Local offline model</option>
+        </select>
+        <button type="submit" class="metro-btn metro-btn-primary !py-1.5 !px-3 !text-xs">↑</button>
+      </form>
     </div>
   </div>
 </div>`,
