@@ -34,12 +34,14 @@ export const DocsShell: React.FC<{
   const [componentsExpanded, setComponentsExpanded] = useState(true);
   const [blocksExpanded, setBlocksExpanded] = useState(true);
   const [styleOpen, setStyleOpen] = useState(false);
+  const [crumbOpen, setCrumbOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [viewMode, setViewMode] = useState<'preview' | 'code'>('preview');
   const [codeLang, setCodeLang] = useState<'react' | 'html' | 'cli'>('react');
   const [copied, setCopied] = useState(false);
   const popoverRef = useRef<HTMLDivElement>(null);
+  const crumbRef = useRef<HTMLDivElement>(null);
 
   const isIntro = activeId === 'introduction' || activeId === 'theming';
   const entryIndex = DOC_ENTRIES.findIndex((e) => e.id === activeId);
@@ -49,6 +51,7 @@ export const DocsShell: React.FC<{
 
   useEffect(() => {
     setViewMode('preview');
+    setCrumbOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [activeId]);
 
@@ -67,6 +70,9 @@ export const DocsShell: React.FC<{
     const onClickOutside = (e: MouseEvent) => {
       if (popoverRef.current && !popoverRef.current.contains(e.target as Node)) {
         setStyleOpen(false);
+      }
+      if (crumbRef.current && !crumbRef.current.contains(e.target as Node)) {
+        setCrumbOpen(false);
       }
     };
     document.addEventListener('mousedown', onClickOutside);
@@ -292,19 +298,10 @@ export const DocsShell: React.FC<{
                   type="button"
                   onClick={() => onSelect('button')}
                   className={`bg-transparent border-0 cursor-pointer transition-colors ${
-                    activeEntry?.category === 'Components' && activeId !== 'calendar' ? 'text-[var(--ink)] font-medium' : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
+                    activeEntry?.category === 'Components' ? 'text-[var(--ink)] font-medium' : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
                   }`}
                 >
                   components
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onSelect('calendar')}
-                  className={`bg-transparent border-0 cursor-pointer transition-colors ${
-                    activeId === 'calendar' ? 'text-[var(--ink)] font-medium' : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
-                  }`}
-                >
-                  calendar
                 </button>
                 <button
                   type="button"
@@ -315,28 +312,27 @@ export const DocsShell: React.FC<{
                 >
                   blocks
                 </button>
-                <a
-                  href="/html/starter.html"
-                  className="text-[var(--ink-3)] hover:text-[var(--ink)] no-underline"
-                >
-                  starter
-                </a>
               </nav>
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               <div className="relative" ref={popoverRef}>
                 <button
                   type="button"
-                  className="metro-btn-icon"
+                  className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-[var(--r-page)] border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--line-strong)] text-xs font-medium text-[var(--ink)] cursor-pointer transition-colors"
                   onClick={() => setStyleOpen((o) => !o)}
                   aria-label="Customize Flat 3D, Blur and Palette"
-                  title="Theme, Flat 3D & Blur"
+                  aria-expanded={styleOpen}
                 >
                   <span
-                    className="w-4 h-4 rounded-[2px] border border-white/40 shadow-sm"
+                    className="w-3.5 h-3.5 rounded-[2px] border border-white/40 shrink-0"
                     style={{ backgroundColor: 'var(--accent)' }}
                   />
+                  <span>{depth === 'flat3d' ? 'Flat 3D' : 'Flat'}</span>
+                  <span className="hidden sm:inline text-[var(--ink-3)]">
+                    · Blur {blur === 'on' ? 'On' : 'Off'}
+                  </span>
+                  <span className="text-[var(--ink-3)] text-[0.68rem]">▾</span>
                 </button>
                 {styleOpen && (
                   <div className="metro-float absolute right-0 mt-2 w-72 p-4 z-60">
@@ -415,7 +411,39 @@ export const DocsShell: React.FC<{
               <div className={activeEntry.category === 'Blocks' ? 'w-full space-y-8' : 'max-w-4xl space-y-8'}>
                 <div className="space-y-2">
                   <div className="text-xs font-medium text-[var(--ink-3)] flex items-center gap-1.5">
-                    <span>{activeEntry.category}</span>
+                    <div className="relative" ref={crumbRef}>
+                      <button
+                        type="button"
+                        onClick={() => setCrumbOpen((o) => !o)}
+                        aria-expanded={crumbOpen}
+                        className="inline-flex items-center gap-1 px-1.5 py-0.5 -ml-1.5 rounded-[var(--r-xs)] bg-transparent border-0 text-xs font-medium text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--sunken)] cursor-pointer transition-colors"
+                      >
+                        <span>{activeEntry.category}</span>
+                        <span className="text-[0.65rem] text-[var(--ink-3)]">▾</span>
+                      </button>
+
+                      {crumbOpen && (
+                        <div className="metro-dropdown absolute left-0 mt-1.5 max-h-72 overflow-y-auto metro-scroll" role="menu">
+                          {(activeEntry.category === 'Blocks' ? blocks : components).map((item) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              role="menuitem"
+                              className={`metro-dropdown-item ${
+                                item.id === activeEntry.id ? '!bg-[var(--accent-soft)] !text-[var(--accent)] font-semibold' : ''
+                              }`}
+                              onClick={() => {
+                                onSelect(item.id);
+                                setCrumbOpen(false);
+                              }}
+                            >
+                              <span className="truncate">{item.title}</span>
+                              {item.id === activeEntry.id && <IconCheck size={13} />}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                     <span>/</span>
                     <span className="text-[var(--ink)]">{activeEntry.title}</span>
                   </div>
