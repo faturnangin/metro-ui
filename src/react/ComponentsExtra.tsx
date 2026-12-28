@@ -134,8 +134,9 @@ export interface DropdownItem {
 export const Dropdown: React.FC<{
   triggerLabel: string;
   items: DropdownItem[];
+  align?: 'left' | 'right';
   className?: string;
-}> = ({ triggerLabel, items, className = '' }) => {
+}> = ({ triggerLabel, items, align = 'left', className = '' }) => {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -159,7 +160,10 @@ export const Dropdown: React.FC<{
         <span className="text-xs text-[var(--ink-3)]">▾</span>
       </button>
       {open && (
-        <div className="metro-dropdown absolute left-0 mt-2" role="menu">
+        <div
+          className={`metro-dropdown absolute ${align === 'right' ? 'right-0' : 'left-0'} mt-2`}
+          role="menu"
+        >
           {items.map((item) => (
             <button
               key={item.id}

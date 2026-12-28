@@ -1230,23 +1230,118 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
     reactCode: `import { AnalyticsDashboardBlock } from './templates/MetroBlocks';
 
 <AnalyticsDashboardBlock onToast={(msg) => console.log(msg)} />`,
-    htmlCode: `<div class="metro-card p-6 space-y-5 bg-[var(--bg)]">
+    htmlCode: `<div class="metro-card p-5 sm:p-6 space-y-5 bg-[var(--bg)]">
+  <!-- Header with Live Sync Switch & Right-Aligned Export Dropdown -->
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <div class="metro-eyebrow">Live Workspace</div>
+      <h3 class="text-2xl font-light tracking-tight">Analytics Dashboard</h3>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <label class="inline-flex items-center gap-2.5 cursor-pointer">
+        <button type="button" role="switch" aria-checked="true" data-checked="true" class="metro-switch">
+          <span class="metro-switch-thumb"></span>
+        </button>
+        <span class="text-sm font-medium">Live sync</span>
+      </label>
+      <div class="relative inline-block" data-dropdown-wrap>
+        <button type="button" data-dropdown-trigger class="metro-btn metro-btn-secondary">Export ▾</button>
+        <div hidden data-dropdown-menu class="metro-dropdown absolute right-0 mt-2" role="menu">
+          <button type="button" class="metro-dropdown-item" onclick="MetroUI.toast('Exported analytics.csv')">Export CSV</button>
+          <button type="button" class="metro-dropdown-item" onclick="MetroUI.toast('Exported report.pdf')">Export PDF</button>
+          <button type="button" class="metro-dropdown-item" onclick="MetroUI.toast('Copied metrics JSON')">Copy JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 KPI Live Tiles -->
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-    <div class="metro-tile metro-tile-accent p-4 min-h-[116px]">
+    <div class="metro-tile metro-tile-accent p-4 min-h-[116px] metro-animate-tile">
       <div class="flex justify-between"><span class="text-xs opacity-80">Revenue</span><span class="metro-badge metro-badge-ok">+18%</span></div>
       <div class="text-3xl font-light">$48.2K</div>
     </div>
-    <div class="metro-tile metro-tile-deep p-4 min-h-[116px]">
+    <div class="metro-tile metro-tile-deep p-4 min-h-[116px] metro-animate-tile">
       <div class="flex justify-between"><span class="text-xs opacity-80">Active Users</span><span class="metro-badge metro-badge-ok">+9.4%</span></div>
       <div class="text-3xl font-light">12,480</div>
     </div>
-    <div class="metro-tile metro-tile-surface p-4 min-h-[116px]">
+    <div class="metro-tile metro-tile-surface p-4 min-h-[116px] metro-animate-tile">
       <div class="flex justify-between"><span class="text-xs opacity-80">Conversion</span><span class="metro-badge metro-badge-accent">+0.8%</span></div>
       <div class="text-3xl font-light">4.62%</div>
     </div>
-    <div class="metro-tile metro-tile-glass p-4 min-h-[116px]">
+    <div class="metro-tile metro-tile-glass p-4 min-h-[116px] metro-animate-tile">
       <div class="flex justify-between"><span class="text-xs opacity-80">Avg. Latency</span><span class="metro-badge metro-badge-neutral">Optimal</span></div>
       <div class="text-3xl font-light">42ms</div>
+    </div>
+  </div>
+
+  <!-- Traffic Bar Chart & Recent Activity -->
+  <div class="grid lg:grid-cols-12 gap-4">
+    <div class="metro-card lg:col-span-7 p-5 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-sm font-semibold">Traffic Overview</span>
+        <div class="metro-tabs !border-b-0" role="tablist">
+          <button type="button" class="metro-tab !text-xs !py-1" aria-selected="true">7D</button>
+          <button type="button" class="metro-tab !text-xs !py-1" aria-selected="false">30D</button>
+          <button type="button" class="metro-tab !text-xs !py-1" aria-selected="false">90D</button>
+        </div>
+      </div>
+      <div class="flex items-end gap-3 h-40 pt-4 border-b border-[var(--line)]">
+        <div class="flex-1 rounded-t-[2px]" style="height:42%;background:var(--accent-line)"></div>
+        <div class="flex-1 rounded-t-[2px]" style="height:68%;background:var(--accent-line)"></div>
+        <div class="flex-1 rounded-t-[2px]" style="height:54%;background:var(--accent-line)"></div>
+        <div class="flex-1 rounded-t-[2px]" style="height:86%;background:var(--accent-line)"></div>
+        <div class="flex-1 rounded-t-[2px]" style="height:72%;background:var(--accent-line)"></div>
+        <div class="flex-1 rounded-t-[2px]" style="height:94%;background:var(--accent-line)"></div>
+        <div class="flex-1 rounded-t-[2px]" style="height:65%;background:var(--accent)"></div>
+      </div>
+      <div class="flex justify-between text-[0.7rem] text-[var(--ink-3)] font-mono">
+        <span class="flex-1 text-center">Mon</span><span class="flex-1 text-center">Tue</span>
+        <span class="flex-1 text-center">Wed</span><span class="flex-1 text-center">Thu</span>
+        <span class="flex-1 text-center">Fri</span><span class="flex-1 text-center">Sat</span>
+        <span class="flex-1 text-center">Sun</span>
+      </div>
+    </div>
+
+    <div class="metro-card lg:col-span-5 p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-semibold">Recent Activity</span>
+        <span class="metro-badge metro-badge-accent">Live</span>
+      </div>
+      <div class="divide-y divide-[var(--line)]">
+        <div class="py-3 flex items-center gap-3 first:pt-1">
+          <span class="metro-avatar w-8 h-8 text-xs">MO</span>
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-semibold truncate">Maya Okafor</div>
+            <div class="text-xs text-[var(--ink-2)] truncate">Approved launch email draft</div>
+          </div>
+          <span class="text-[0.7rem] text-[var(--ink-3)] shrink-0">2m ago</span>
+        </div>
+        <div class="py-3 flex items-center gap-3">
+          <span class="metro-avatar w-8 h-8 text-xs">JW</span>
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-semibold truncate">Jonas Weber</div>
+            <div class="text-xs text-[var(--ink-2)] truncate">Updated Flat 3D bevel tokens</div>
+          </div>
+          <span class="text-[0.7rem] text-[var(--ink-3)] shrink-0">18m ago</span>
+        </div>
+        <div class="py-3 flex items-center gap-3">
+          <span class="metro-avatar w-8 h-8 text-xs">NP</span>
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-semibold truncate">Nadia Patel</div>
+            <div class="text-xs text-[var(--ink-2)] truncate">Exported Q1 design deck</div>
+          </div>
+          <span class="text-[0.7rem] text-[var(--ink-3)] shrink-0">1h ago</span>
+        </div>
+        <div class="py-3 flex items-center gap-3 last:pb-1">
+          <span class="metro-avatar w-8 h-8 text-xs">DC</span>
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-semibold truncate">David Chen</div>
+            <div class="text-xs text-[var(--ink-2)] truncate">Switched palette to Teal</div>
+          </div>
+          <span class="text-[0.7rem] text-[var(--ink-3)] shrink-0">3h ago</span>
+        </div>
+      </div>
     </div>
   </div>
 </div>`,

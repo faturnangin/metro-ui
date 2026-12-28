@@ -269,6 +269,7 @@ export const AnalyticsDashboardBlock: React.FC<{ onToast: (msg: string) => void 
           <Switch checked={live} onChange={setLive} label="Live sync" />
           <Dropdown
             triggerLabel="Export"
+            align="right"
             items={[
               { id: 'csv', label: 'Export CSV', onSelect: () => onToast('Exported analytics.csv') },
               { id: 'pdf', label: 'Export PDF', onSelect: () => onToast('Exported report.pdf') },
@@ -341,20 +342,20 @@ export const AnalyticsDashboardBlock: React.FC<{ onToast: (msg: string) => void 
             <span className="text-sm font-semibold text-[var(--ink)]">Recent Activity</span>
             <Badge variant="accent">Live</Badge>
           </div>
-          <ScrollArea maxHeight="185px" className="border-0 divide-y divide-[var(--line)]">
+          <ScrollArea maxHeight="260px" className="!border-0 !bg-transparent !rounded-none divide-y divide-[var(--line)] pr-1">
             {[
               ['MO', 'Maya Okafor', 'Approved launch email draft', '2m ago'],
               ['JW', 'Jonas Weber', 'Updated Flat 3D bevel tokens', '18m ago'],
               ['NP', 'Nadia Patel', 'Exported Q1 design deck', '1h ago'],
               ['DC', 'David Chen', 'Switched palette to Teal', '3h ago'],
             ].map(([init, name, action, time]) => (
-              <div key={name} className="py-2.5 flex items-center gap-3">
+              <div key={name} className="py-3 flex items-center gap-3 first:pt-1 last:pb-1">
                 <Avatar initials={init} size="sm" status="online" />
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-semibold text-[var(--ink)] truncate">{name}</div>
+                  <div className="text-sm font-semibold text-[var(--ink)] truncate">{name}</div>
                   <div className="text-xs text-[var(--ink-2)] truncate">{action}</div>
                 </div>
-                <span className="text-[0.68rem] text-[var(--ink-3)] shrink-0">{time}</span>
+                <span className="text-[0.7rem] text-[var(--ink-3)] shrink-0 tabular-nums">{time}</span>
               </div>
             ))}
           </ScrollArea>
