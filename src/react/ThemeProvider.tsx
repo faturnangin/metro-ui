@@ -38,6 +38,23 @@ interface MetroThemeContextValue {
 
 const MetroThemeContext = createContext<MetroThemeContextValue | null>(null);
 
+const STORAGE_KEYS = {
+  theme: 'metro-ui-theme',
+  depth: 'metro-ui-depth',
+  blur: 'metro-ui-blur',
+  palette: 'metro-ui-palette',
+} as const;
+
+function readStorage<T extends string>(key: string, fallback: T, allowed: readonly T[]): T {
+  try {
+    const val = window.localStorage.getItem(key) as T | null;
+    if (val && allowed.includes(val)) return val;
+  } catch {
+    // ignore storage errors
+  }
+  return fallback;
+}
+
 export const ThemeProvider: React.FC<{
   children: React.ReactNode;
   defaultTheme?: MetroTheme;
@@ -51,10 +68,22 @@ export const ThemeProvider: React.FC<{
   defaultBlur = 'on',
   defaultPalette = 'blue',
 }) => {
-  const [theme, setTheme] = useState<MetroTheme>(defaultTheme);
-  const [depth, setDepth] = useState<MetroDepth>(defaultDepth);
-  const [blur, setBlur] = useState<MetroBlur>(defaultBlur);
-  const [palette, setPalette] = useState<MetroPalette>(defaultPalette);
+  const [theme, setTheme] = useState<MetroTheme>(() =>
+    readStorage(STORAGE_KEYS.theme, defaultTheme, ['light', 'dark'])
+  );
+  const [depth, setDepth] = useState<MetroDepth>(() =>
+    readStorage(STORAGE_KEYS.depth, defaultDepth, ['flat', 'flat3d'])
+  );
+  const [blur, setBlur] = useState<MetroBlur>(() =>
+    readStorage(STORAGE_KEYS.blur, defaultBlur, ['on', 'off'])
+  );
+  const [palette, setPalette] = useState<MetroPalette>(() =>
+    readStorage(
+      STORAGE_KEYS.palette,
+      defaultPalette,
+      METRO_PALETTES.map((p) => p.id)
+    )
+  );
 
   useEffect(() => {
     const root = document.documentElement;
@@ -62,6 +91,14 @@ export const ThemeProvider: React.FC<{
     root.setAttribute('data-depth', depth);
     root.setAttribute('data-blur', blur);
     root.setAttribute('data-palette', palette);
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.theme, theme);
+      window.localStorage.setItem(STORAGE_KEYS.depth, depth);
+      window.localStorage.setItem(STORAGE_KEYS.blur, blur);
+      window.localStorage.setItem(STORAGE_KEYS.palette, palette);
+    } catch {
+      // ignore storage errors
+    }
   }, [theme, depth, blur, palette]);
 
   const toggleTheme = () => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));

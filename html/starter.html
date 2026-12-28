@@ -8,6 +8,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./metro-ui.css" />
+    <script>
+      try {
+        var r = document.documentElement;
+        var t = localStorage.getItem('metro-ui-theme');
+        var d = localStorage.getItem('metro-ui-depth');
+        var b = localStorage.getItem('metro-ui-blur');
+        var p = localStorage.getItem('metro-ui-palette');
+        if (t) r.setAttribute('data-theme', t);
+        if (d) r.setAttribute('data-depth', d);
+        if (b) r.setAttribute('data-blur', b);
+        if (p) r.setAttribute('data-palette', p);
+      } catch (e) {}
+    </script>
   </head>
   <body class="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
     <!-- Minimal Frosted Navbar -->

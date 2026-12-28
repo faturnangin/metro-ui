@@ -4,6 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Metro UI — Component Library (HTML &amp; React · Tailwind CSS)</title>
+    <script>
+      try {
+        var r = document.documentElement;
+        var t = localStorage.getItem('metro-ui-theme');
+        var d = localStorage.getItem('metro-ui-depth');
+        var b = localStorage.getItem('metro-ui-blur');
+        var p = localStorage.getItem('metro-ui-palette');
+        if (t) r.setAttribute('data-theme', t);
+        if (d) r.setAttribute('data-depth', d);
+        if (b) r.setAttribute('data-blur', b);
+        if (p) r.setAttribute('data-palette', p);
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

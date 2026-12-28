@@ -65,34 +65,64 @@
     });
   }
 
+  const STORAGE_KEYS = {
+    theme: 'metro-ui-theme',
+    depth: 'metro-ui-depth',
+    blur: 'metro-ui-blur',
+    palette: 'metro-ui-palette',
+  };
+
+  function savePref(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+
+  function restorePrefs() {
+    try {
+      const t = localStorage.getItem(STORAGE_KEYS.theme);
+      const d = localStorage.getItem(STORAGE_KEYS.depth);
+      const b = localStorage.getItem(STORAGE_KEYS.blur);
+      const p = localStorage.getItem(STORAGE_KEYS.palette);
+      if (t) root.setAttribute('data-theme', t);
+      if (d) root.setAttribute('data-depth', d);
+      if (b) root.setAttribute('data-blur', b);
+      if (p) root.setAttribute('data-palette', p);
+    } catch (e) {}
+  }
+
   window.MetroUI = {
     setTheme(theme) {
       root.setAttribute('data-theme', theme);
+      savePref(STORAGE_KEYS.theme, theme);
       showToast(`Switched to ${theme} mode.`);
     },
     toggleTheme() {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
+      savePref(STORAGE_KEYS.theme, next);
       showToast(`Switched to ${next} mode.`);
     },
     setDepth(depth) {
       root.setAttribute('data-depth', depth);
+      savePref(STORAGE_KEYS.depth, depth);
       syncControls();
       showToast(depth === 'flat3d' ? 'Flat 3D mode enabled.' : 'Flat mode enabled.');
     },
     setBlur(blur) {
       root.setAttribute('data-blur', blur);
+      savePref(STORAGE_KEYS.blur, blur);
       syncControls();
       showToast(blur === 'on' ? 'Background blur enabled.' : 'Solid surfaces enabled.');
     },
     toggleBlur() {
       const next = root.getAttribute('data-blur') === 'off' ? 'on' : 'off';
       root.setAttribute('data-blur', next);
+      savePref(STORAGE_KEYS.blur, next);
       syncControls();
       showToast(next === 'on' ? 'Background blur enabled.' : 'Solid surfaces enabled.');
     },
     setPalette(palette) {
       root.setAttribute('data-palette', palette);
+      savePref(STORAGE_KEYS.palette, palette);
       syncControls();
       showToast(`Palette: ${palette}`);
     },
@@ -377,6 +407,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    restorePrefs();
     syncControls();
 
     document.querySelectorAll('[data-metro-calendar]').forEach(initCalendar);
