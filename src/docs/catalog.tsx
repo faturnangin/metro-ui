@@ -1,5 +1,15 @@
 import React, { useState } from 'react';
 import {
+  ArrowRight,
+  Download,
+  Loader2,
+  Mail,
+  Plus,
+  RefreshCw,
+  Send,
+  Trash2,
+} from 'lucide-react';
+import {
   Accordion,
   ApprovalCard,
   ApprovalStatus,
@@ -11,18 +21,20 @@ import {
   Carousel,
   Checkbox,
   Collapsible,
+  DateRangePicker,
+  DateTimePicker,
   Dropdown,
-  IconArrowRight,
   IconCalendar,
   IconHeadphones,
   IconMail,
   IconMoon,
-  IconShield,
   Input,
   Kbd,
   Modal,
+  RadioGroup,
   ScrollArea,
   SearchButton,
+  SearchableSelect,
   Select,
   Slider,
   Spinner,
@@ -127,36 +139,73 @@ const CardPreview: React.FC<{ onToast: (msg: string) => void }> = ({ onToast }) 
 
 const FormInputPreview: React.FC<{ onToast: (msg: string) => void }> = ({ onToast }) => {
   const [checked, setChecked] = useState(true);
+  const [notify, setNotify] = useState(false);
   const [blurOn, setBlurOn] = useState(true);
+  const [role, setRole] = useState('ask');
+  const [city, setCity] = useState('Jakarta');
+
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        onToast('Form submitted (simulated preview).');
+        onToast(`Saved! Location: ${city} · Mode: ${role}`);
       }}
-      className="w-full max-w-md space-y-4 text-left"
+      className="w-full max-w-lg space-y-5 text-left"
     >
       <SearchButton onClick={() => onToast('Press Ctrl K to search globally.')} />
-      <div className="space-y-1.5">
-        <label className="text-xs font-semibold text-[var(--ink)]">Project name</label>
-        <Input placeholder="e.g. Metro Design System" />
+
+      <div className="grid sm:grid-cols-2 gap-4">
+        <div className="space-y-1.5">
+          <label className="text-xs font-semibold text-[var(--ink)]">Project name</label>
+          <Input placeholder="e.g. Metro Design System" />
+        </div>
+        <div className="space-y-1.5">
+          <label className="text-xs font-semibold text-[var(--ink)]">Standard Select</label>
+          <Select defaultValue="Ask first">
+            <option>Ask first</option>
+            <option>Read only</option>
+            <option>Read and write</option>
+          </Select>
+        </div>
       </div>
+
       <div className="space-y-1.5">
-        <label className="text-xs font-semibold text-[var(--ink)]">Permission mode</label>
-        <Select defaultValue="Ask first">
-          <option>Ask first</option>
-          <option>Read only</option>
-          <option>Read and write</option>
-        </Select>
+        <label className="text-xs font-semibold text-[var(--ink)]">Searchable Select (Combobox)</label>
+        <SearchableSelect
+          value={city}
+          onChange={setCity}
+          options={['Jakarta', 'Bandung', 'Surabaya', 'Yogyakarta', 'Bali', 'Singapore', 'Tokyo', 'London']}
+          placeholder="Search city..."
+        />
       </div>
+
       <div className="space-y-1.5">
         <label className="text-xs font-semibold text-[var(--ink)]">Notes</label>
         <Textarea placeholder="Add context or instructions..." />
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <Checkbox checked={checked} onChange={setChecked} label="Require OK before send" />
-        <Switch checked={blurOn} onChange={setBlurOn} label="Glass blur" />
+
+      <div className="grid sm:grid-cols-2 gap-4 pt-1 border-t border-[var(--line)]">
+        <div className="space-y-2.5">
+          <div className="metro-eyebrow">Checkboxes &amp; Switch</div>
+          <Checkbox checked={checked} onChange={setChecked} label="Require OK before send" />
+          <Checkbox checked={notify} onChange={setNotify} label="Email summary digest" />
+          <Switch checked={blurOn} onChange={setBlurOn} label="Glass blur enabled" />
+        </div>
+        <div className="space-y-2.5">
+          <div className="metro-eyebrow">Radio Group</div>
+          <RadioGroup
+            name="perm-role"
+            value={role}
+            onChange={setRole}
+            options={[
+              { value: 'readonly', label: 'Read only', description: 'Inspect data safely' },
+              { value: 'ask', label: 'Ask first', description: 'Confirm before changes' },
+              { value: 'auto', label: 'Auto approve', description: 'Run immediately' },
+            ]}
+          />
+        </div>
       </div>
+
       <Button type="submit" variant="primary" className="w-full">
         Save settings
       </Button>
@@ -198,10 +247,29 @@ const SliderPreview: React.FC = () => {
 };
 
 const CalendarPreview: React.FC<{ onToast: (msg: string) => void }> = ({ onToast }) => (
-  <Calendar
-    selectedDay={27}
-    onSelectDay={(d) => onToast(`Selected ${d.toDateString()}`)}
-  />
+  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 w-full items-start">
+    <div className="space-y-2">
+      <div className="metro-eyebrow">Single Date + Year Picker</div>
+      <Calendar
+        selectedDay={27}
+        onSelectDay={(d) => onToast(`Selected ${d.toDateString()}`)}
+      />
+    </div>
+    <div className="space-y-2">
+      <div className="metro-eyebrow">Date Range Picker</div>
+      <DateRangePicker
+        onChange={(s, e) => {
+          if (e) onToast(`Range: ${s.toLocaleDateString()} → ${e.toLocaleDateString()}`);
+        }}
+      />
+    </div>
+    <div className="space-y-2">
+      <div className="metro-eyebrow">Date &amp; Time Picker</div>
+      <DateTimePicker
+        onChange={(dt) => onToast(`DateTime: ${dt.toLocaleString()}`)}
+      />
+    </div>
+  </div>
 );
 
 const ToastModalPreview: React.FC<{ onToast: (msg: string) => void }> = ({ onToast }) => {
@@ -244,13 +312,17 @@ export const DOC_ENTRIES: DocEntry[] = [
     cli: 'node scripts/add.mjs button',
     cssClasses: ['.metro-btn', '.metro-btn-primary', '.metro-btn-secondary', '.metro-btn-danger', '.metro-btn-ghost', '.metro-btn-icon'],
     reactCode: `import { Button } from './react';
+import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } from 'lucide-react';
 
 <div className="flex flex-wrap gap-2">
-  <Button variant="primary">Primary</Button>
-  <Button variant="secondary">Secondary</Button>
-  <Button variant="danger">Approval</Button>
-  <Button variant="ghost">Ghost</Button>
-  <Button variant="primary" disabled>Disabled</Button>
+  <Button variant="primary"><Send size={15} /> Send email</Button>
+  <Button variant="secondary"><Download size={15} /> Download</Button>
+  <Button variant="primary"><Plus size={15} /> New project</Button>
+  <Button variant="danger"><Trash2 size={15} /> Delete</Button>
+  <Button variant="secondary">Continue <ArrowRight size={15} /></Button>
+  <Button variant="primary" disabled><Loader2 size={15} className="animate-spin" /> Sending...</Button>
+  <Button variant="secondary"><RefreshCw size={15} className="animate-spin" /> Syncing</Button>
+  <Button variant="icon" aria-label="Mail"><Mail size={16} /></Button>
 </div>`,
     htmlCode: `<button class="metro-btn metro-btn-primary">Primary</button>
 <button class="metro-btn metro-btn-secondary">Secondary</button>
@@ -262,13 +334,36 @@ export const DOC_ENTRIES: DocEntry[] = [
       { name: 'disabled', type: 'boolean', defaultVal: 'false', description: 'Disables interaction and dims button.' },
     ],
     renderPreview: () => (
-      <div className="flex flex-wrap items-center gap-2.5">
-        <Button variant="primary">Primary</Button>
-        <Button variant="secondary">Secondary</Button>
-        <Button variant="danger">Approval</Button>
-        <Button variant="ghost">Ghost</Button>
-        <Button variant="icon" aria-label="Theme"><IconMoon size={16} /></Button>
-        <Button variant="primary" disabled>Disabled</Button>
+      <div className="space-y-5 w-full flex flex-col items-center">
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <Button variant="primary">Primary</Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="danger">Approval</Button>
+          <Button variant="ghost">Ghost</Button>
+          <Button variant="icon" aria-label="Theme"><IconMoon size={16} /></Button>
+          <Button variant="primary" disabled>Disabled</Button>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-4 border-t border-[var(--line)] w-full">
+          <Button variant="primary"><Send size={15} /> Send email</Button>
+          <Button variant="secondary"><Download size={15} /> Download</Button>
+          <Button variant="primary"><Plus size={15} /> New project</Button>
+          <Button variant="danger"><Trash2 size={15} /> Delete</Button>
+          <Button variant="secondary">Continue <ArrowRight size={15} /></Button>
+          <Button variant="icon" aria-label="Mail"><Mail size={16} /></Button>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-4 border-t border-[var(--line)] w-full">
+          <Button variant="primary" disabled>
+            <Loader2 size={15} className="animate-spin" />
+            Sending...
+          </Button>
+          <Button variant="secondary">
+            <RefreshCw size={15} className="animate-spin" />
+            Syncing
+          </Button>
+          <Button variant="icon" aria-label="Refreshing">
+            <RefreshCw size={16} className="animate-spin" />
+          </Button>
+        </div>
       </div>
     ),
   },
@@ -461,12 +556,14 @@ export const DOC_ENTRIES: DocEntry[] = [
     id: 'calendar',
     title: 'Calendar',
     category: 'Components',
-    description: 'Interactive monthly calendar grid with crisp Metro day cells, today ring, and selected accent fill.',
+    description: 'Single Calendar with easy Month & Year selectors, Date Range Picker, and DateTime Picker.',
     cli: 'node scripts/add.mjs calendar',
     cssClasses: ['.metro-cal-day'],
-    reactCode: `import { Calendar } from './react';
+    reactCode: `import { Calendar, DateRangePicker, DateTimePicker } from './react';
 
-<Calendar selectedDay={27} onSelectDay={(date) => console.log(date)} />`,
+<Calendar selectedDay={27} onSelectDay={(d) => console.log(d)} />
+<DateRangePicker onChange={(start, end) => console.log(start, end)} />
+<DateTimePicker onChange={(dt) => console.log(dt)} />`,
     htmlCode: `<div class="metro-card p-4 max-w-xs">
   <div class="grid grid-cols-7 gap-1">
     <button class="metro-cal-day" data-selected="true">27</button>

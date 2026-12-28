@@ -273,54 +273,78 @@ export const ScrollArea: React.FC<{
   </div>
 );
 
-/* ---------- Calendar (Interactive Month Grid) ---------- */
+/* ---------- Calendar (Interactive Month + Easy Year Picker) ---------- */
 const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
+const YEARS = Array.from({ length: 21 }, (_, i) => 2016 + i);
+
+function buildMonthCells(year: number, month: number) {
+  const firstWeekday = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const cells: { day: number; muted: boolean; date: Date }[] = [];
+  for (let i = 0; i < firstWeekday; i++) {
+    const dt = new Date(year, month, -firstWeekday + i + 1);
+    cells.push({ day: dt.getDate(), muted: true, date: dt });
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    cells.push({ day: d, muted: false, date: new Date(year, month, d) });
+  }
+  while (cells.length % 7 !== 0) {
+    const dayNum = cells.length - firstWeekday - daysInMonth + 1;
+    cells.push({ day: dayNum, muted: true, date: new Date(year, month + 1, dayNum) });
+  }
+  return cells;
+}
 
 export const Calendar: React.FC<{
   selectedDay?: number;
   onSelectDay?: (date: Date) => void;
   className?: string;
 }> = ({ selectedDay = 27, onSelectDay, className = '' }) => {
-  const [cursor, setCursor] = useState(new Date(2026, 11, 1)); // Dec 2026
-  const [selected, setSelected] = useState(selectedDay);
+  const [cursor, setCursor] = useState(new Date(2026, 11, 1));
+  const [selected, setSelected] = useState<Date>(new Date(2026, 11, selectedDay));
 
   const year = cursor.getFullYear();
   const month = cursor.getMonth();
-  const firstWeekday = new Date(year, month, 1).getDay();
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-  const cells: { day: number; muted: boolean }[] = [];
-  for (let i = 0; i < firstWeekday; i++) {
-    cells.push({ day: new Date(year, month, -firstWeekday + i + 1).getDate(), muted: true });
-  }
-  for (let d = 1; d <= daysInMonth; d++) {
-    cells.push({ day: d, muted: false });
-  }
-  while (cells.length % 7 !== 0) {
-    cells.push({ day: cells.length - firstWeekday - daysInMonth + 1, muted: true });
-  }
+  const cells = buildMonthCells(year, month);
 
   return (
     <div className={`metro-card p-4 w-full max-w-xs ${className}`}>
-      <div className="flex items-center justify-between mb-3">
+      <div className="flex items-center gap-1.5 mb-3">
         <button
           type="button"
-          className="metro-btn-icon !w-7 !h-7"
+          className="metro-btn-icon !w-7 !h-7 shrink-0"
           onClick={() => setCursor(new Date(year, month - 1, 1))}
           aria-label="Previous month"
         >
           ‹
         </button>
-        <div className="text-sm font-semibold text-[var(--ink)]">
-          {MONTHS[month]} {year}
-        </div>
+        <select
+          className="metro-select !py-1 !pl-2 !pr-6 !text-xs flex-1 min-w-0"
+          value={month}
+          onChange={(e) => setCursor(new Date(year, Number(e.target.value), 1))}
+          aria-label="Month"
+        >
+          {MONTHS.map((m, i) => (
+            <option key={m} value={i}>{m}</option>
+          ))}
+        </select>
+        <select
+          className="metro-select !py-1 !pl-2 !pr-6 !text-xs !w-20 shrink-0"
+          value={year}
+          onChange={(e) => setCursor(new Date(Number(e.target.value), month, 1))}
+          aria-label="Year"
+        >
+          {YEARS.map((y) => (
+            <option key={y} value={y}>{y}</option>
+          ))}
+        </select>
         <button
           type="button"
-          className="metro-btn-icon !w-7 !h-7"
+          className="metro-btn-icon !w-7 !h-7 shrink-0"
           onClick={() => setCursor(new Date(year, month + 1, 1))}
           aria-label="Next month"
         >
@@ -337,27 +361,279 @@ export const Calendar: React.FC<{
       </div>
 
       <div className="grid grid-cols-7 gap-1">
-        {cells.map((c, i) => (
-          <button
-            key={i}
-            type="button"
-            disabled={c.muted}
-            data-muted={c.muted}
-            data-selected={!c.muted && c.day === selected}
-            data-today={!c.muted && month === 11 && year === 2026 && c.day === 28}
-            className="metro-cal-day"
-            onClick={() => {
-              setSelected(c.day);
-              onSelectDay?.(new Date(year, month, c.day));
-            }}
-          >
-            {c.day}
-          </button>
-        ))}
+        {cells.map((c, i) => {
+          const isSel =
+            !c.muted &&
+            selected.getFullYear() === year &&
+            selected.getMonth() === month &&
+            selected.getDate() === c.day;
+          const isToday = !c.muted && year === 2026 && month === 11 && c.day === 28;
+          return (
+            <button
+              key={i}
+              type="button"
+              disabled={c.muted}
+              data-muted={c.muted}
+              data-selected={isSel}
+              data-today={isToday}
+              className="metro-cal-day"
+              onClick={() => {
+                setSelected(c.date);
+                onSelectDay?.(c.date);
+              }}
+            >
+              {c.day}
+            </button>
+          );
+        })}
       </div>
     </div>
   );
 };
+
+/* ---------- Date Range Picker ---------- */
+export const DateRangePicker: React.FC<{
+  onChange?: (start: Date, end: Date | null) => void;
+  className?: string;
+}> = ({ onChange, className = '' }) => {
+  const [cursor, setCursor] = useState(new Date(2026, 11, 1));
+  const [start, setStart] = useState<Date>(new Date(2026, 11, 10));
+  const [end, setEnd] = useState<Date | null>(new Date(2026, 11, 18));
+
+  const year = cursor.getFullYear();
+  const month = cursor.getMonth();
+  const cells = buildMonthCells(year, month);
+
+  const pick = (dt: Date) => {
+    if (!start || (start && end)) {
+      setStart(dt);
+      setEnd(null);
+      onChange?.(dt, null);
+    } else if (dt < start) {
+      setEnd(start);
+      setStart(dt);
+      onChange?.(dt, start);
+    } else {
+      setEnd(dt);
+      onChange?.(start, dt);
+    }
+  };
+
+  const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+  return (
+    <div className={`metro-card p-4 w-full max-w-xs space-y-3 ${className}`}>
+      <div className="flex items-center gap-1.5">
+        <button type="button" className="metro-btn-icon !w-7 !h-7 shrink-0" onClick={() => setCursor(new Date(year, month - 1, 1))}>‹</button>
+        <select className="metro-select !py-1 !pl-2 !pr-6 !text-xs flex-1" value={month} onChange={(e) => setCursor(new Date(year, Number(e.target.value), 1))}>
+          {MONTHS.map((m, i) => <option key={m} value={i}>{m}</option>)}
+        </select>
+        <select className="metro-select !py-1 !pl-2 !pr-6 !text-xs !w-20 shrink-0" value={year} onChange={(e) => setCursor(new Date(Number(e.target.value), month, 1))}>
+          {YEARS.map((y) => <option key={y} value={y}>{y}</option>)}
+        </select>
+        <button type="button" className="metro-btn-icon !w-7 !h-7 shrink-0" onClick={() => setCursor(new Date(year, month + 1, 1))}>›</button>
+      </div>
+
+      <div className="grid grid-cols-7 gap-0.5">
+        {WEEKDAYS.map((w) => (
+          <div key={w} className="text-center text-[0.68rem] font-medium text-[var(--ink-3)] py-1">{w}</div>
+        ))}
+        {cells.map((c, i) => {
+          const ts = c.date.getTime();
+          const isStart = !c.muted && start && ts === start.getTime();
+          const isEnd = !c.muted && end && ts === end.getTime();
+          const inRange = !c.muted && start && end && ts > start.getTime() && ts < end.getTime();
+          return (
+            <button
+              key={i}
+              type="button"
+              disabled={c.muted}
+              data-muted={c.muted}
+              data-selected={Boolean(isStart || isEnd)}
+              data-in-range={Boolean(inRange)}
+              className="metro-cal-day"
+              onClick={() => pick(c.date)}
+            >
+              {c.day}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="pt-2 border-t border-[var(--line)] text-xs text-[var(--ink-2)] flex items-center justify-between">
+        <span>{fmt(start)}</span>
+        <span className="text-[var(--ink-3)]">→</span>
+        <span>{end ? fmt(end) : 'Pick end'}</span>
+      </div>
+    </div>
+  );
+};
+
+/* ---------- DateTime Picker ---------- */
+export const DateTimePicker: React.FC<{
+  onChange?: (dt: Date) => void;
+  className?: string;
+}> = ({ onChange, className = '' }) => {
+  const [date, setDate] = useState(new Date(2026, 11, 28, 14, 30));
+  const [hour, setHour] = useState(14);
+  const [minute, setMinute] = useState(30);
+
+  const emit = (d: Date, h: number, m: number) => {
+    const next = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m);
+    setDate(next);
+    onChange?.(next);
+  };
+
+  return (
+    <div className={`metro-card p-4 w-full max-w-xs space-y-3 ${className}`}>
+      <Calendar
+        selectedDay={date.getDate()}
+        onSelectDay={(d) => emit(d, hour, minute)}
+        className="!p-0 !border-0 !shadow-none !bg-transparent"
+      />
+      <div className="pt-3 border-t border-[var(--line)] space-y-2">
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-semibold text-[var(--ink-2)] w-12">Time</span>
+          <select
+            className="metro-select !py-1 !text-xs flex-1"
+            value={hour}
+            onChange={(e) => {
+              const h = Number(e.target.value);
+              setHour(h);
+              emit(date, h, minute);
+            }}
+          >
+            {Array.from({ length: 24 }, (_, h) => (
+              <option key={h} value={h}>{String(h).padStart(2, '0')}</option>
+            ))}
+          </select>
+          <span className="text-[var(--ink-3)] font-bold">:</span>
+          <select
+            className="metro-select !py-1 !text-xs flex-1"
+            value={minute}
+            onChange={(e) => {
+              const m = Number(e.target.value);
+              setMinute(m);
+              emit(date, hour, m);
+            }}
+          >
+            {[0, 5, 10, 15, 20, 30, 45, 50, 55].map((m) => (
+              <option key={m} value={m}>{String(m).padStart(2, '0')}</option>
+            ))}
+          </select>
+        </div>
+        <div className="text-[0.72rem] font-mono text-[var(--accent)]">
+          {date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} · {String(hour).padStart(2, '0')}:{String(minute).padStart(2, '0')}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ---------- Searchable Select (Combobox) ---------- */
+export const SearchableSelect: React.FC<{
+  options: string[];
+  value: string;
+  onChange: (val: string) => void;
+  placeholder?: string;
+  className?: string;
+}> = ({ options, value, onChange, placeholder = 'Select option...', className = '' }) => {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onDoc = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('mousedown', onDoc);
+    return () => document.removeEventListener('mousedown', onDoc);
+  }, []);
+
+  const filtered = options.filter((o) => o.toLowerCase().includes(query.toLowerCase()));
+
+  return (
+    <div className={`relative w-full ${className}`} ref={ref}>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="metro-input flex items-center justify-between text-left cursor-pointer"
+      >
+        <span className={value ? 'text-[var(--ink)]' : 'text-[var(--ink-3)]'}>
+          {value || placeholder}
+        </span>
+        <span className="text-xs text-[var(--ink-3)]">▾</span>
+      </button>
+
+      {open && (
+        <div className="metro-dropdown absolute left-0 right-0 mt-1.5 space-y-1.5 !p-2">
+          <input
+            autoFocus
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search..."
+            className="metro-input !py-1.5 !text-xs"
+          />
+          <div className="max-h-44 overflow-y-auto metro-scroll space-y-0.5">
+            {filtered.length === 0 ? (
+              <div className="px-2.5 py-2 text-xs text-[var(--ink-3)]">No matches found.</div>
+            ) : (
+              filtered.map((opt) => (
+                <button
+                  key={opt}
+                  type="button"
+                  className={`metro-dropdown-item ${opt === value ? '!bg-[var(--accent-soft)] !text-[var(--accent)] font-semibold' : ''}`}
+                  onClick={() => {
+                    onChange(opt);
+                    setOpen(false);
+                    setQuery('');
+                  }}
+                >
+                  <span>{opt}</span>
+                  {opt === value && <span>✓</span>}
+                </button>
+              ))
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+/* ---------- Radio Group ---------- */
+export const RadioGroup: React.FC<{
+  name: string;
+  options: { value: string; label: string; description?: string }[];
+  value: string;
+  onChange: (val: string) => void;
+  className?: string;
+}> = ({ name, options, value, onChange, className = '' }) => (
+  <div className={`space-y-2 ${className}`} role="radiogroup">
+    {options.map((opt) => (
+      <label
+        key={opt.value}
+        className="flex items-start gap-2.5 cursor-pointer select-none text-sm text-[var(--ink)]"
+      >
+        <input
+          type="radio"
+          name={name}
+          value={opt.value}
+          checked={value === opt.value}
+          onChange={() => onChange(opt.value)}
+          className="metro-radio mt-0.5"
+        />
+        <span>
+          <span className="font-medium block leading-tight">{opt.label}</span>
+          {opt.description && (
+            <span className="text-xs text-[var(--ink-3)] block mt-0.5">{opt.description}</span>
+          )}
+        </span>
+      </label>
+    ))}
+  </div>
+);
 
 /* ---------- Textarea & Checkbox ---------- */
 export const Textarea: React.FC<React.TextareaHTMLAttributes<HTMLTextAreaElement>> = ({
