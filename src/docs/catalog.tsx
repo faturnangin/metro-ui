@@ -509,20 +509,22 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
     </div>
   </div>
 
-  <!-- Searchable Select (Combobox) -->
-  <div class="relative space-y-1.5" data-dropdown-wrap>
+  <!-- Searchable Select (Combobox — auto-wired by metro-vanilla.js) -->
+  <div class="relative space-y-1.5" data-dropdown-wrap data-searchable-select>
     <label class="text-xs font-semibold">Searchable Select (Combobox)</label>
     <button type="button" data-dropdown-trigger class="metro-input flex items-center justify-between text-left cursor-pointer">
-      <span>Jakarta</span>
+      <span data-ss-label>Jakarta</span>
       <span class="text-xs text-[var(--ink-3)]">▾</span>
     </button>
     <div hidden data-dropdown-menu class="metro-dropdown absolute left-0 right-0 mt-1.5 space-y-1.5 !p-2">
-      <input type="text" class="metro-input !py-1.5 !text-xs" placeholder="Search city..." />
+      <input type="text" data-ss-search class="metro-input !py-1.5 !text-xs" placeholder="Search city..." />
       <div class="max-h-44 overflow-y-auto metro-scroll space-y-0.5">
-        <button type="button" class="metro-dropdown-item">Jakarta</button>
-        <button type="button" class="metro-dropdown-item">Bandung</button>
-        <button type="button" class="metro-dropdown-item">Surabaya</button>
-        <button type="button" class="metro-dropdown-item">Singapore</button>
+        <button type="button" data-ss-option class="metro-dropdown-item !bg-[var(--accent-soft)] !text-[var(--accent)]">Jakarta</button>
+        <button type="button" data-ss-option class="metro-dropdown-item">Bandung</button>
+        <button type="button" data-ss-option class="metro-dropdown-item">Surabaya</button>
+        <button type="button" data-ss-option class="metro-dropdown-item">Yogyakarta</button>
+        <button type="button" data-ss-option class="metro-dropdown-item">Bali</button>
+        <button type="button" data-ss-option class="metro-dropdown-item">Singapore</button>
       </div>
     </div>
   </div>
@@ -620,9 +622,16 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
       <h3 class="text-2xl font-light">3:00 PM · Unload the kiln</h3>
       <p class="text-sm opacity-85 mt-1">Timeline view across 8 AM, 1 PM, and 6 PM.</p>
     </div>
-    <div class="flex justify-end gap-1.5">
-      <button type="button" data-carousel-prev class="px-2.5 py-1 text-xs rounded-[2px] bg-black/20 text-white border-0 cursor-pointer">←</button>
-      <button type="button" data-carousel-next class="px-2.5 py-1 text-xs rounded-[2px] bg-black/20 text-white border-0 cursor-pointer">→</button>
+    <div class="flex items-center justify-between">
+      <div class="flex gap-1.5">
+        <button type="button" data-carousel-dot="0" class="h-1.5 w-2 bg-current border-0 cursor-pointer rounded-[1px] opacity-35"></button>
+        <button type="button" data-carousel-dot="1" class="h-1.5 w-6 bg-current border-0 cursor-pointer rounded-[1px]"></button>
+        <button type="button" data-carousel-dot="2" class="h-1.5 w-2 bg-current border-0 cursor-pointer rounded-[1px] opacity-35"></button>
+      </div>
+      <div class="flex gap-1.5">
+        <button type="button" data-carousel-prev class="px-2.5 py-1 text-xs rounded-[2px] bg-black/20 text-white border-0 cursor-pointer">←</button>
+        <button type="button" data-carousel-next class="px-2.5 py-1 text-xs rounded-[2px] bg-black/20 text-white border-0 cursor-pointer">→</button>
+      </div>
     </div>
   </div>
 
@@ -634,9 +643,16 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
       <h3 class="text-2xl font-light">2 items waiting for you</h3>
       <p class="text-sm opacity-85 mt-1">High-contrast banner ensures nothing slips past.</p>
     </div>
-    <div class="flex justify-end gap-1.5">
-      <button type="button" data-carousel-prev class="px-2.5 py-1 text-xs rounded-[2px] bg-black/20 text-white border-0 cursor-pointer">←</button>
-      <button type="button" data-carousel-next class="px-2.5 py-1 text-xs rounded-[2px] bg-black/20 text-white border-0 cursor-pointer">→</button>
+    <div class="flex items-center justify-between">
+      <div class="flex gap-1.5">
+        <button type="button" data-carousel-dot="0" class="h-1.5 w-2 bg-current border-0 cursor-pointer rounded-[1px] opacity-35"></button>
+        <button type="button" data-carousel-dot="1" class="h-1.5 w-2 bg-current border-0 cursor-pointer rounded-[1px] opacity-35"></button>
+        <button type="button" data-carousel-dot="2" class="h-1.5 w-6 bg-current border-0 cursor-pointer rounded-[1px]"></button>
+      </div>
+      <div class="flex gap-1.5">
+        <button type="button" data-carousel-prev class="px-2.5 py-1 text-xs rounded-[2px] bg-black/20 text-white border-0 cursor-pointer">←</button>
+        <button type="button" data-carousel-next class="px-2.5 py-1 text-xs rounded-[2px] bg-black/20 text-white border-0 cursor-pointer">→</button>
+      </div>
     </div>
   </div>
 </div>`,
@@ -810,40 +826,24 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
 <Calendar selectedDay={27} onSelectDay={(d) => console.log(d)} />
 <DateRangePicker onChange={(start, end) => console.log(start, end)} />
 <DateTimePicker onChange={(dt) => console.log(dt)} />`,
-    htmlCode: `<!-- 1. Single Calendar with Month & Year Selectors (auto-initialized by metro-vanilla.js) -->
-<div class="metro-card p-4 max-w-xs" data-metro-calendar></div>
+    htmlCode: `<!-- All 3 Interactive Pickers (auto-initialized by metro-vanilla.js) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-start">
+  <!-- 1. Single Date + Month & Year Picker -->
+  <div class="space-y-2">
+    <div class="metro-eyebrow">Single Date + Year Picker</div>
+    <div class="metro-card p-4 max-w-xs" data-metro-calendar></div>
+  </div>
 
-<!-- Or Static HTML Markup Structure -->
-<div class="metro-card p-4 max-w-xs space-y-3 mt-4">
-  <div class="flex items-center gap-1.5">
-    <button type="button" class="metro-btn-icon !w-7 !h-7 shrink-0" aria-label="Previous month">‹</button>
-    <select class="metro-select !py-1 !pl-2 !pr-6 !text-xs flex-1" aria-label="Month">
-      <option value="11" selected>December</option>
-      <option value="0">January</option>
-    </select>
-    <select class="metro-select !py-1 !pl-2 !pr-6 !text-xs !w-20 shrink-0" aria-label="Year">
-      <option value="2026" selected>2026</option>
-      <option value="2027">2027</option>
-    </select>
-    <button type="button" class="metro-btn-icon !w-7 !h-7 shrink-0" aria-label="Next month">›</button>
+  <!-- 2. Date Range Picker -->
+  <div class="space-y-2">
+    <div class="metro-eyebrow">Date Range Picker</div>
+    <div class="metro-card p-4 max-w-xs" data-metro-daterange></div>
   </div>
-  <div class="grid grid-cols-7 gap-1">
-    <button type="button" class="metro-cal-day" data-selected="true">10</button>
-    <button type="button" class="metro-cal-day" data-in-range="true">11</button>
-    <button type="button" class="metro-cal-day" data-in-range="true">12</button>
-    <button type="button" class="metro-cal-day" data-selected="true">13</button>
-    <button type="button" class="metro-cal-day" data-today="true">28</button>
-  </div>
-  <!-- Date Range Summary -->
-  <div class="pt-2 border-t border-[var(--line)] text-xs text-[var(--ink-2)] flex justify-between">
-    <span>Dec 10, 2026</span><span>→</span><span>Dec 18, 2026</span>
-  </div>
-  <!-- DateTime Controls -->
-  <div class="pt-2 border-t border-[var(--line)] flex items-center gap-2">
-    <span class="text-xs font-semibold w-12">Time</span>
-    <select class="metro-select !py-1 !text-xs flex-1"><option>14</option><option>15</option></select>
-    <span>:</span>
-    <select class="metro-select !py-1 !text-xs flex-1"><option>00</option><option selected>30</option></select>
+
+  <!-- 3. Date & Time Picker -->
+  <div class="space-y-2">
+    <div class="metro-eyebrow">Date &amp; Time Picker</div>
+    <div class="metro-card p-4 max-w-xs" data-metro-datetime></div>
   </div>
 </div>`,
     props: [
@@ -1005,10 +1005,22 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
   <Avatar initials="NP" size="lg" status="offline" />
 </div>`,
     htmlCode: `<div class="flex flex-wrap items-center gap-4">
-  <span class="metro-avatar w-8 h-8 text-xs">MO</span>
-  <span class="metro-avatar w-10 h-10 text-sm">JW</span>
-  <span class="metro-avatar metro-avatar-circle w-10 h-10 text-sm">NP</span>
-  <span class="metro-avatar w-12 h-12 text-base">DC</span>
+  <span class="relative inline-flex">
+    <span class="metro-avatar w-8 h-8 text-xs">MO</span>
+    <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[var(--surface)]" style="background:var(--ok)"></span>
+  </span>
+  <span class="relative inline-flex">
+    <span class="metro-avatar w-10 h-10 text-sm">JW</span>
+    <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[var(--surface)]" style="background:var(--tile-hot)"></span>
+  </span>
+  <span class="relative inline-flex">
+    <span class="metro-avatar metro-avatar-circle w-10 h-10 text-sm">NP</span>
+    <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[var(--surface)]" style="background:var(--ok)"></span>
+  </span>
+  <span class="relative inline-flex">
+    <span class="metro-avatar w-12 h-12 text-base">DC</span>
+    <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[var(--surface)]" style="background:var(--line-strong)"></span>
+  </span>
   <!-- Avatar Group -->
   <div class="flex -space-x-2 pl-2">
     <span class="metro-avatar metro-avatar-circle w-8 h-8 text-xs">MO</span>

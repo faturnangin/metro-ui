@@ -99,40 +99,68 @@
     toast: showToast,
   };
 
+  function buildMonthCells(y, m) {
+    const first = new Date(y, m, 1).getDay();
+    const total = new Date(y, m + 1, 0).getDate();
+    const cells = [];
+    for (let i = 0; i < first; i++) {
+      cells.push({ day: new Date(y, m, -first + i + 1).getDate(), muted: true, date: new Date(y, m, -first + i + 1) });
+    }
+    for (let d = 1; d <= total; d++) {
+      cells.push({ day: d, muted: false, date: new Date(y, m, d) });
+    }
+    while (cells.length % 7 !== 0) {
+      const n = cells.length - first - total + 1;
+      cells.push({ day: n, muted: true, date: new Date(y, m + 1, n) });
+    }
+    return cells;
+  }
+
+  function renderCalHeader(MONTHS, YEARS, m, y) {
+    return `
+      <div class="flex items-center gap-1.5 mb-3">
+        <button type="button" class="metro-btn-icon !w-7 !h-7 shrink-0" data-cal-prev aria-label="Previous month">‹</button>
+        <select class="metro-select !py-1 !pl-2 !pr-6 !text-xs flex-1 min-w-0" data-cal-month aria-label="Month">
+          ${MONTHS.map((label, idx) => `<option value="${idx}" ${idx === m ? 'selected' : ''}>${label}</option>`).join('')}
+        </select>
+        <select class="metro-select !py-1 !pl-2 !pr-6 !text-xs !w-20 shrink-0" data-cal-year aria-label="Year">
+          ${YEARS.map((yr) => `<option value="${yr}" ${yr === y ? 'selected' : ''}>${yr}</option>`).join('')}
+        </select>
+        <button type="button" class="metro-btn-icon !w-7 !h-7 shrink-0" data-cal-next aria-label="Next month">›</button>
+      </div>
+    `;
+  }
+
   function initCalendar(container) {
     const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     const WEEKDAYS = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+    const YEARS = Array.from({ length: 21 }, (_, i) => 2016 + i);
     let cursor = new Date(2026, 11, 1);
-    let selectedDay = 27;
+    let selected = new Date(2026, 11, 27);
 
     function render() {
       const y = cursor.getFullYear();
       const m = cursor.getMonth();
-      const first = new Date(y, m, 1).getDay();
-      const total = new Date(y, m + 1, 0).getDate();
-      let html = `
-        <div class="flex items-center justify-between mb-3">
-          <button type="button" class="metro-btn-icon !w-7 !h-7" data-cal-prev aria-label="Previous month">‹</button>
-          <div class="text-sm font-semibold text-[var(--ink)]">${MONTHS[m]} ${y}</div>
-          <button type="button" class="metro-btn-icon !w-7 !h-7" data-cal-next aria-label="Next month">›</button>
-        </div>
-        <div class="grid grid-cols-7 gap-1 mb-1">
-          ${WEEKDAYS.map((d) => `<div class="text-center text-[0.7rem] font-medium text-[var(--ink-3)] py-1">${d}</div>`).join('')}
-        </div>
-        <div class="grid grid-cols-7 gap-1">
-      `;
-      for (let i = 0; i < first; i++) {
-        const d = new Date(y, m, -first + i + 1).getDate();
-        html += `<button type="button" class="metro-cal-day" data-muted="true" disabled>${d}</button>`;
-      }
-      for (let d = 1; d <= total; d++) {
-        const isSel = d === selectedDay;
-        const isToday = y === 2026 && m === 11 && d === 28;
-        html += `<button type="button" class="metro-cal-day" data-cal-day="${d}" data-selected="${isSel}" data-today="${isToday}">${d}</button>`;
-      }
-      html += '</div>';
-      container.innerHTML = html;
+      const cells = buildMonthCells(y, m);
+      container.innerHTML =
+        renderCalHeader(MONTHS, YEARS, m, y) +
+        `<div class="grid grid-cols-7 gap-1 mb-1">${WEEKDAYS.map((d) => `<div class="text-center text-[0.7rem] font-medium text-[var(--ink-3)] py-1">${d}</div>`).join('')}</div>` +
+        `<div class="grid grid-cols-7 gap-1">${cells.map((c) => {
+          const isSel = !c.muted && selected.getFullYear() === y && selected.getMonth() === m && selected.getDate() === c.day;
+          const isToday = !c.muted && y === 2026 && m === 11 && c.day === 28;
+          return `<button type="button" class="metro-cal-day" ${c.muted ? 'data-muted="true" disabled' : `data-cal-day="${c.day}"`} data-selected="${isSel}" data-today="${isToday}">${c.day}</button>`;
+        }).join('')}</div>`;
     }
+
+    container.addEventListener('change', (e) => {
+      if (e.target.matches('[data-cal-month]')) {
+        cursor = new Date(cursor.getFullYear(), Number(e.target.value), 1);
+        render();
+      } else if (e.target.matches('[data-cal-year]')) {
+        cursor = new Date(Number(e.target.value), cursor.getMonth(), 1);
+        render();
+      }
+    });
 
     container.addEventListener('click', (e) => {
       if (e.target.closest('[data-cal-prev]')) {
@@ -144,15 +172,133 @@
       } else {
         const dayBtn = e.target.closest('[data-cal-day]');
         if (dayBtn) {
-          selectedDay = Number(dayBtn.dataset.calDay);
+          selected = new Date(cursor.getFullYear(), cursor.getMonth(), Number(dayBtn.dataset.calDay));
           render();
-          const dt = new Date(cursor.getFullYear(), cursor.getMonth(), selectedDay);
-          showToast(`Selected ${dt.toDateString()}`);
+          showToast(`Selected ${selected.toDateString()}`);
         }
       }
     });
 
     render();
+  }
+
+  function initDateRangePicker(container) {
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const WEEKDAYS = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+    const YEARS = Array.from({ length: 21 }, (_, i) => 2016 + i);
+    let cursor = new Date(2026, 11, 1);
+    let start = new Date(2026, 11, 10);
+    let end = new Date(2026, 11, 18);
+    const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+    function render() {
+      const y = cursor.getFullYear();
+      const m = cursor.getMonth();
+      const cells = buildMonthCells(y, m);
+      container.innerHTML =
+        renderCalHeader(MONTHS, YEARS, m, y) +
+        `<div class="grid grid-cols-7 gap-0.5 mb-1">${WEEKDAYS.map((d) => `<div class="text-center text-[0.68rem] font-medium text-[var(--ink-3)] py-1">${d}</div>`).join('')}</div>` +
+        `<div class="grid grid-cols-7 gap-0.5">${cells.map((c) => {
+          const ts = c.date.getTime();
+          const isEndPt = !c.muted && ((start && ts === start.getTime()) || (end && ts === end.getTime()));
+          const inRange = !c.muted && start && end && ts > start.getTime() && ts < end.getTime();
+          return `<button type="button" class="metro-cal-day" ${c.muted ? 'data-muted="true" disabled' : `data-range-day="${c.day}"`} data-selected="${Boolean(isEndPt)}" data-in-range="${Boolean(inRange)}">${c.day}</button>`;
+        }).join('')}</div>` +
+        `<div class="pt-2 mt-2 border-t border-[var(--line)] text-xs text-[var(--ink-2)] flex items-center justify-between"><span>${fmt(start)}</span><span class="text-[var(--ink-3)]">→</span><span>${end ? fmt(end) : 'Pick end'}</span></div>`;
+    }
+
+    container.addEventListener('change', (e) => {
+      if (e.target.matches('[data-cal-month]')) { cursor = new Date(cursor.getFullYear(), Number(e.target.value), 1); render(); }
+      else if (e.target.matches('[data-cal-year]')) { cursor = new Date(Number(e.target.value), cursor.getMonth(), 1); render(); }
+    });
+
+    container.addEventListener('click', (e) => {
+      if (e.target.closest('[data-cal-prev]')) { cursor = new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1); render(); }
+      else if (e.target.closest('[data-cal-next]')) { cursor = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1); render(); }
+      else {
+        const dayBtn = e.target.closest('[data-range-day]');
+        if (!dayBtn) return;
+        const dt = new Date(cursor.getFullYear(), cursor.getMonth(), Number(dayBtn.dataset.rangeDay));
+        if (!start || (start && end)) { start = dt; end = null; }
+        else if (dt < start) { end = start; start = dt; }
+        else { end = dt; showToast(`Range: ${fmt(start)} → ${fmt(end)}`); }
+        render();
+      }
+    });
+
+    render();
+  }
+
+  function initDateTimePicker(container) {
+    let selectedDate = new Date(2026, 11, 28);
+    let hour = 14;
+    let minute = 30;
+    const calWrap = document.createElement('div');
+    const timeWrap = document.createElement('div');
+    timeWrap.className = 'pt-3 mt-3 border-t border-[var(--line)] space-y-2';
+    container.innerHTML = '';
+    container.appendChild(calWrap);
+    container.appendChild(timeWrap);
+    initCalendar(calWrap);
+
+    function renderTime() {
+      const hOpts = Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${h === hour ? 'selected' : ''}>${String(h).padStart(2, '0')}</option>`).join('');
+      const mOpts = [0,5,10,15,20,30,45,50,55].map((m) => `<option value="${m}" ${m === minute ? 'selected' : ''}>${String(m).padStart(2, '0')}</option>`).join('');
+      const label = `${selectedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} · ${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+      timeWrap.innerHTML = `
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-[var(--ink-2)] w-12">Time</span>
+          <select class="metro-select !py-1 !text-xs flex-1" data-dt-hour>${hOpts}</select>
+          <span class="text-[var(--ink-3)] font-bold">:</span>
+          <select class="metro-select !py-1 !text-xs flex-1" data-dt-min>${mOpts}</select>
+        </div>
+        <div class="text-[0.72rem] font-mono text-[var(--accent)]">${label}</div>
+      `;
+    }
+
+    timeWrap.addEventListener('change', (e) => {
+      if (e.target.matches('[data-dt-hour]')) hour = Number(e.target.value);
+      if (e.target.matches('[data-dt-min]')) minute = Number(e.target.value);
+      renderTime();
+    });
+
+    calWrap.addEventListener('click', (e) => {
+      const dayBtn = e.target.closest('[data-cal-day]');
+      if (dayBtn) {
+        const y = Number(calWrap.querySelector('[data-cal-year]')?.value || 2026);
+        const m = Number(calWrap.querySelector('[data-cal-month]')?.value || 11);
+        selectedDate = new Date(y, m, Number(dayBtn.dataset.calDay));
+        renderTime();
+      }
+    });
+
+    renderTime();
+  }
+
+  function initSearchableSelect(wrap) {
+    const label = wrap.querySelector('[data-ss-label]');
+    const input = wrap.querySelector('[data-ss-search]');
+    const menu = wrap.querySelector('[data-dropdown-menu]');
+    const items = Array.from(wrap.querySelectorAll('[data-ss-option]'));
+    if (input) {
+      input.addEventListener('input', () => {
+        const q = input.value.toLowerCase();
+        items.forEach((btn) => {
+          btn.hidden = !btn.textContent.toLowerCase().includes(q);
+        });
+      });
+    }
+    wrap.addEventListener('click', (e) => {
+      const opt = e.target.closest('[data-ss-option]');
+      if (opt) {
+        if (label) label.textContent = opt.textContent.trim();
+        items.forEach((b) => {
+          b.classList.toggle('!bg-[var(--accent-soft)]', b === opt);
+          b.classList.toggle('!text-[var(--accent)]', b === opt);
+        });
+        if (menu) menu.hidden = true;
+      }
+    });
   }
 
   function initCarousel(el) {
@@ -185,6 +331,9 @@
     syncControls();
 
     document.querySelectorAll('[data-metro-calendar]').forEach(initCalendar);
+    document.querySelectorAll('[data-metro-daterange]').forEach(initDateRangePicker);
+    document.querySelectorAll('[data-metro-datetime]').forEach(initDateTimePicker);
+    document.querySelectorAll('[data-searchable-select]').forEach(initSearchableSelect);
     document.querySelectorAll('[data-metro-carousel]').forEach(initCarousel);
 
     // Slider live readouts
