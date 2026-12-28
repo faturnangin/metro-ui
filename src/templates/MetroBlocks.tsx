@@ -38,7 +38,7 @@ export const WindowsStartScreenBlock: React.FC<{ onToast: (msg: string) => void 
   const [editMode, setEditMode] = useState(false);
 
   return (
-    <div className="metro-card relative overflow-hidden p-5 sm:p-8 bg-[var(--bg)]">
+    <div className="metro-card relative isolate overflow-hidden p-5 sm:p-8 bg-[var(--bg)]">
       {/* Ambient glow orbs so frosted glass tiles shine */}
       <div
         aria-hidden="true"

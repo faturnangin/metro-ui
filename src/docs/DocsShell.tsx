@@ -414,7 +414,7 @@ export const DocsShell: React.FC<{
               introContent
             ) : activeEntry ? (
               <div className={activeEntry.category === 'Blocks' ? 'w-full space-y-8' : 'max-w-4xl space-y-8'}>
-                <div className="space-y-2">
+                <div className="space-y-2 relative z-40">
                   <div className="text-xs font-medium text-[var(--ink-3)] flex items-center gap-1.5">
                     <div className="relative" ref={crumbRef}>
                       <button
