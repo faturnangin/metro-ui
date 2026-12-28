@@ -370,14 +370,22 @@ export const DOC_ENTRIES: DocEntry[] = [
       { name: 'label', type: 'string', defaultVal: 'undefined', description: 'Optional accessible status text.' },
     ],
     renderPreview: () => (
-      <div className="flex flex-wrap items-center gap-6">
-        <Spinner size="sm" />
-        <Spinner size="md" label="Syncing inbox..." />
-        <Spinner size="lg" />
-        <Button variant="secondary" size="sm" disabled>
+      <div className="flex flex-col items-center gap-6">
+        <div className="flex flex-wrap items-center gap-6">
           <Spinner size="sm" />
-          <span>Loading...</span>
-        </Button>
+          <Spinner size="md" label="Syncing inbox..." />
+          <Spinner size="lg" />
+          <Button variant="secondary" size="sm" disabled>
+            <Spinner size="sm" />
+            <span>Loading...</span>
+          </Button>
+        </div>
+        <div className="flex flex-col items-center gap-2 pt-2 border-t border-[var(--line)] w-full">
+          <span className="text-xs text-[var(--ink-3)] font-medium">Windows Metro 5-Dot Progress</span>
+          <div className="metro-progress-dots" role="status" aria-label="Loading">
+            <span /><span /><span /><span /><span />
+          </div>
+        </div>
       </div>
     ),
   },

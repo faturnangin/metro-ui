@@ -759,3 +759,174 @@
   color: var(--ink-3);
   opacity: 0.55;
 }
+
+/* ==========================================================================
+   Windows Metro Motion System (Fast-out exponential curve)
+   ========================================================================== */
+
+:root {
+  --metro-ease: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --metro-ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Signature Windows 8 / Phone 3D Tilt Press on Tiles & Primary Buttons */
+.metro-tile {
+  transform-style: preserve-3d;
+  transition:
+    transform 220ms var(--metro-ease),
+    box-shadow 220ms var(--metro-ease),
+    border-color 180ms ease;
+}
+.metro-tile:hover {
+  transform: perspective(700px) translateY(-3px) rotateX(1.6deg);
+}
+.metro-tile:active {
+  transform: perspective(700px) translateY(0) scale(0.972) rotateX(2.4deg);
+  transition-duration: 90ms;
+}
+
+.metro-btn:active {
+  transform: perspective(500px) translateY(1px) scale(0.965);
+  transition-duration: 80ms;
+}
+
+/* Page / View Turnstile Entrance (Windows Metro fast-out slide) */
+@keyframes metro-turnstile-in {
+  0% {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.metro-page-enter {
+  animation: metro-turnstile-in 320ms var(--metro-ease) both;
+}
+
+/* Staggered Tile Entrance (Start screen cascade) */
+@keyframes metro-tile-in {
+  0% {
+    opacity: 0;
+    transform: perspective(700px) translateY(16px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(700px) translateY(0) scale(1);
+  }
+}
+
+.metro-animate-tile {
+  animation: metro-tile-in 420ms var(--metro-ease) both;
+}
+.metro-animate-tile:nth-child(2) { animation-delay: 45ms; }
+.metro-animate-tile:nth-child(3) { animation-delay: 90ms; }
+.metro-animate-tile:nth-child(4) { animation-delay: 135ms; }
+.metro-animate-tile:nth-child(5) { animation-delay: 180ms; }
+.metro-animate-tile:nth-child(6) { animation-delay: 225ms; }
+
+/* Iconic Windows Metro Sweeping 5-Dot Progress Indicator */
+@keyframes metro-dot-sweep {
+  0% {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  45% {
+    transform: translateX(72px);
+    opacity: 1;
+  }
+  65% {
+    transform: translateX(120px);
+    opacity: 1;
+  }
+  85% {
+    transform: translateX(165px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(175px);
+    opacity: 0;
+  }
+}
+
+.metro-progress-dots {
+  position: relative;
+  width: 170px;
+  height: 10px;
+  overflow: hidden;
+}
+.metro-progress-dots span {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 0;
+  opacity: 0;
+  animation: metro-dot-sweep 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+.metro-progress-dots span:nth-child(2) { animation-delay: 0.14s; }
+.metro-progress-dots span:nth-child(3) { animation-delay: 0.28s; }
+.metro-progress-dots span:nth-child(4) { animation-delay: 0.42s; }
+.metro-progress-dots span:nth-child(5) { animation-delay: 0.56s; }
+
+/* Popover / Modal / Dropdown Crisp Entrance */
+@keyframes metro-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.metro-float,
+.metro-dropdown,
+.metro-modal {
+  animation: metro-pop-in 210ms var(--metro-ease) both;
+}
+
+/* Smooth Sidebar Active Pill Slide */
+.metro-nav-row {
+  transition: background-color 180ms var(--metro-ease), color 150ms ease, transform 120ms var(--metro-ease);
+}
+.metro-nav-row:active {
+  transform: scale(0.98);
+}
+
+/* Live Tile Peek Slide (optional class for dual-content tiles) */
+.metro-tile-peek {
+  position: relative;
+  overflow: hidden;
+}
+.metro-tile-peek-inner {
+  transition: transform 360ms var(--metro-ease);
+}
+.metro-tile-peek:hover .metro-tile-peek-inner {
+  transform: translateY(-100%);
+}
+
+/* Respect Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .metro-page-enter,
+  .metro-animate-tile,
+  .metro-float,
+  .metro-dropdown,
+  .metro-modal,
+  .metro-progress-dots span,
+  .metro-wave-bar {
+    animation: none !important;
+  }
+  .metro-tile,
+  .metro-btn,
+  .metro-tile-peek-inner {
+    transition: none !important;
+  }
+}

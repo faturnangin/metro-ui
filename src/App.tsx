@@ -135,7 +135,7 @@ function IntroPage({
               key={item.id}
               type="button"
               onClick={() => onSelect(item.id)}
-              className="metro-card p-4 text-left hover:border-[var(--accent)] transition-colors cursor-pointer group"
+              className="metro-card metro-animate-tile p-4 text-left hover:border-[var(--accent)] transition-colors cursor-pointer group"
             >
               <div className="flex items-center justify-between gap-2 mb-1.5">
                 <span className="text-sm font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">

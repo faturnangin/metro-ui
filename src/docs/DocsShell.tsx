@@ -408,7 +408,7 @@ export const DocsShell: React.FC<{
 
         {/* Main Content + Optional Right TOC */}
         <div className="flex-1 flex min-w-0">
-          <main className="flex-1 min-w-0 px-5 sm:px-8 lg:px-10 py-8">
+          <main key={activeId} className="flex-1 min-w-0 px-5 sm:px-8 lg:px-10 py-8 metro-page-enter">
             {isIntro ? (
               introContent
             ) : activeEntry ? (
