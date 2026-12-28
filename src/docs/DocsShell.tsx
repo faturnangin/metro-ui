@@ -435,7 +435,7 @@ export const DocsShell: React.FC<{
                               type="button"
                               role="menuitem"
                               className={`metro-dropdown-item ${
-                                item.id === activeEntry.id ? '!bg-[var(--accent-soft)] !text-[var(--accent)] font-semibold' : ''
+                                item.id === activeEntry.id ? '!bg-[color-mix(in_oklab,var(--accent-soft)_52%,transparent)] !text-[var(--accent)] font-semibold' : ''
                               }`}
                               onClick={() => {
                                 onSelect(item.id);
