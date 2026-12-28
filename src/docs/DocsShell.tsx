@@ -316,7 +316,7 @@ export const DocsShell: React.FC<{
             </div>
 
             <div className="flex items-center gap-2">
-              <div className="relative" ref={popoverRef}>
+              <div className="relative">
                 <button
                   type="button"
                   className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-[var(--r-page)] border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--line-strong)] text-xs font-medium text-[var(--ink)] cursor-pointer transition-colors"
@@ -334,65 +334,6 @@ export const DocsShell: React.FC<{
                   </span>
                   <span className="text-[var(--ink-3)] text-[0.68rem]">▾</span>
                 </button>
-                {styleOpen && (
-                  <div className="metro-float absolute right-0 mt-2 w-72 p-4 z-60">
-                    <div className="mb-3">
-                      <div className="metro-eyebrow mb-2">Surface Depth</div>
-                      <div className="grid grid-cols-2 gap-1.5">
-                        {(['flat', 'flat3d'] as const).map((d) => (
-                          <button
-                            key={d}
-                            type="button"
-                            onClick={() => setDepth(d)}
-                            className={`px-3 py-1.5 text-xs font-semibold rounded-[var(--r-page)] border cursor-pointer ${
-                              depth === d
-                                ? 'bg-[var(--accent)] text-white border-[var(--accent)]'
-                                : 'bg-[var(--surface)] text-[var(--ink-2)] border-[var(--line)]'
-                            }`}
-                          >
-                            {d === 'flat' ? 'Flat' : 'Flat 3D'}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="mb-3">
-                      <div className="metro-eyebrow mb-2">Background Blur</div>
-                      <div className="grid grid-cols-2 gap-1.5">
-                        {(['on', 'off'] as const).map((b) => (
-                          <button
-                            key={b}
-                            type="button"
-                            onClick={() => setBlur(b)}
-                            className={`px-3 py-1.5 text-xs font-semibold rounded-[var(--r-page)] border cursor-pointer ${
-                              blur === b
-                                ? 'bg-[var(--accent)] text-white border-[var(--accent)]'
-                                : 'bg-[var(--surface)] text-[var(--ink-2)] border-[var(--line)]'
-                            }`}
-                          >
-                            {b === 'on' ? 'Blur On' : 'Solid'}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                    <div>
-                      <div className="metro-eyebrow mb-2">Palette</div>
-                      <div className="grid grid-cols-4 gap-1.5">
-                        {METRO_PALETTES.map((p) => (
-                          <button
-                            key={p.id}
-                            type="button"
-                            title={p.label}
-                            onClick={() => setPalette(p.id)}
-                            className={`h-7 rounded-[2px] border-2 cursor-pointer ${
-                              palette === p.id ? 'border-[var(--ink)]' : 'border-transparent'
-                            }`}
-                            style={{ backgroundColor: p.swatch }}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                )}
               </div>
 
               <Button variant="icon" onClick={toggleTheme} aria-label="Toggle light or dark mode">
@@ -401,6 +342,70 @@ export const DocsShell: React.FC<{
             </div>
           </div>
         </header>
+
+        {/* Theme & Style Popover — rendered outside <header> so backdrop-filter works natively */}
+        {styleOpen && (
+          <div
+            ref={popoverRef}
+            className="metro-float fixed top-15 right-4 sm:right-6 w-72 p-4 z-70"
+          >
+            <div className="mb-3">
+              <div className="metro-eyebrow mb-2">Surface Depth</div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {(['flat', 'flat3d'] as const).map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    onClick={() => setDepth(d)}
+                    className={`px-3 py-1.5 text-xs font-semibold rounded-[var(--r-page)] border cursor-pointer ${
+                      depth === d
+                        ? 'bg-[var(--accent)] text-white border-[var(--accent)]'
+                        : 'bg-[var(--surface)] text-[var(--ink-2)] border-[var(--line)]'
+                    }`}
+                  >
+                    {d === 'flat' ? 'Flat' : 'Flat 3D'}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="mb-3">
+              <div className="metro-eyebrow mb-2">Background Blur</div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {(['on', 'off'] as const).map((b) => (
+                  <button
+                    key={b}
+                    type="button"
+                    onClick={() => setBlur(b)}
+                    className={`px-3 py-1.5 text-xs font-semibold rounded-[var(--r-page)] border cursor-pointer ${
+                      blur === b
+                        ? 'bg-[var(--accent)] text-white border-[var(--accent)]'
+                        : 'bg-[var(--surface)] text-[var(--ink-2)] border-[var(--line)]'
+                    }`}
+                  >
+                    {b === 'on' ? 'Blur On' : 'Solid'}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="metro-eyebrow mb-2">Palette</div>
+              <div className="grid grid-cols-4 gap-1.5">
+                {METRO_PALETTES.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    title={p.label}
+                    onClick={() => setPalette(p.id)}
+                    className={`h-7 rounded-[2px] border-2 cursor-pointer ${
+                      palette === p.id ? 'border-[var(--ink)]' : 'border-transparent'
+                    }`}
+                    style={{ backgroundColor: p.swatch }}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Main Content + Optional Right TOC */}
         <div className="flex-1 flex min-w-0">
