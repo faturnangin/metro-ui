@@ -308,9 +308,9 @@ export const DocsShell: React.FC<{
                 </button>
                 <button
                   type="button"
-                  onClick={() => onSelect('catchup-demo')}
+                  onClick={() => onSelect('start-screen')}
                   className={`bg-transparent border-0 cursor-pointer transition-colors ${
-                    activeId === 'catchup-demo' ? 'text-[var(--ink)] font-medium' : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
+                    activeEntry?.category === 'Blocks' ? 'text-[var(--ink)] font-medium' : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
                   }`}
                 >
                   blocks

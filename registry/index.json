@@ -22,6 +22,9 @@
     { "name": "toast", "title": "Toast", "type": "ui", "files": ["src/react/Modal.tsx"] },
     { "name": "badge", "title": "Badge & Kbd", "type": "ui", "files": ["src/react/Badge.tsx"] },
     { "name": "modal", "title": "Modal", "type": "ui", "files": ["src/react/Modal.tsx"] },
+    { "name": "start-screen", "title": "Windows 8 Start Screen", "type": "block", "files": ["src/templates/MetroBlocks.tsx"] },
+    { "name": "analytics-dashboard", "title": "Analytics Dashboard", "type": "block", "files": ["src/templates/MetroBlocks.tsx"] },
+    { "name": "settings-panel", "title": "Settings & Control Center", "type": "block", "files": ["src/templates/MetroBlocks.tsx"] },
     { "name": "catchup-demo", "title": "Catchup Approvals Workspace", "type": "block", "files": ["src/templates/CatchupDemo.tsx"] }
   ]
 }

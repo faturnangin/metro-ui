@@ -33,6 +33,11 @@ import {
   Waveform,
 } from '../react';
 import { CatchupDemo } from '../templates/CatchupDemo';
+import {
+  AnalyticsDashboardBlock,
+  SettingsPanelBlock,
+  WindowsStartScreenBlock,
+} from '../templates/MetroBlocks';
 
 export interface PropRow {
   name: string;
@@ -679,7 +684,67 @@ export const DOC_ENTRIES: DocEntry[] = [
       </div>
     ),
   },
-  // ---------- BLOCK ----------
+  // ---------- BLOCKS ----------
+  {
+    id: 'start-screen',
+    title: 'Windows 8 Start Screen',
+    category: 'Blocks',
+    description: 'Authentic animated Metro Start screen with staggered tile cascade, 3D tilt press, hover peek mail tile, live waveform, and replay button.',
+    cli: 'node scripts/add.mjs start-screen',
+    cssClasses: ['.metro-tile', '.metro-animate-tile', '.metro-tile-peek'],
+    reactCode: `import { WindowsStartScreenBlock } from './templates/MetroBlocks';
+
+<WindowsStartScreenBlock onToast={(msg) => console.log(msg)} />`,
+    htmlCode: `<div class="grid sm:grid-cols-4 gap-3">
+  <div class="metro-tile metro-tile-accent metro-animate-tile p-5">Morning brief</div>
+  <div class="metro-tile metro-tile-deep metro-animate-tile p-5">3:00 PM Calendar</div>
+</div>`,
+    renderPreview: (onToast) => (
+      <div className="w-full text-left">
+        <WindowsStartScreenBlock onToast={onToast} />
+      </div>
+    ),
+  },
+  {
+    id: 'analytics-dashboard',
+    title: 'Analytics Dashboard',
+    category: 'Blocks',
+    description: 'Modern Metro KPI dashboard combining live tiles, timeframe tabs, bar chart, export dropdown, switch, and scrollable activity feed.',
+    cli: 'node scripts/add.mjs analytics-dashboard',
+    cssClasses: ['.metro-tile', '.metro-card', '.metro-scroll-area'],
+    reactCode: `import { AnalyticsDashboardBlock } from './templates/MetroBlocks';
+
+<AnalyticsDashboardBlock onToast={(msg) => console.log(msg)} />`,
+    htmlCode: `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+  <div class="metro-tile metro-tile-accent p-4">Revenue · $48.2K</div>
+  <div class="metro-tile metro-tile-deep p-4">Users · 12,480</div>
+</div>`,
+    renderPreview: (onToast) => (
+      <div className="w-full text-left">
+        <AnalyticsDashboardBlock onToast={onToast} />
+      </div>
+    ),
+  },
+  {
+    id: 'settings-panel',
+    title: 'Settings & Control Center',
+    category: 'Blocks',
+    description: 'Two-column Metro settings panel with real-time glass blur & opacity sliders, permission selectors, checkboxes, switches, and loading save button.',
+    cli: 'node scripts/add.mjs settings-panel',
+    cssClasses: ['.metro-card', '.metro-nav-row', '.metro-slider'],
+    reactCode: `import { SettingsPanelBlock } from './templates/MetroBlocks';
+
+<SettingsPanelBlock onToast={(msg) => console.log(msg)} />`,
+    htmlCode: `<div class="metro-card p-6 space-y-4">
+  <input type="range" class="metro-slider" min="0" max="32" value="18" />
+  <button class="metro-btn metro-btn-primary">Save changes</button>
+</div>`,
+    renderPreview: (onToast) => (
+      <div className="w-full text-left">
+        <SettingsPanelBlock onToast={onToast} />
+      </div>
+    ),
+  },
   {
     id: 'catchup-demo',
     title: 'Catchup Approvals Workspace',
