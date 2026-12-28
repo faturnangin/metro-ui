@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-depth="flat3d" data-blur="on" data-palette="blue">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>metro/ui — Plain HTML Starter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./metro-ui.css" />
+  </head>
+  <body class="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+    <!-- Minimal Frosted Navbar -->
+    <header class="metro-nav !h-14" data-scrolled="true">
+      <div class="max-w-5xl mx-auto h-full px-5 flex items-center justify-between">
+        <a href="/" class="inline-flex items-center gap-2 font-semibold text-[var(--ink)] no-underline">
+          <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="4" fill="var(--brand)" />
+            <path d="M8.5 8.5v7.2a5.5 5.5 0 0 0 11 0V8.5" stroke="#fff" stroke-width="2.8" stroke-linecap="square" />
+          </svg>
+          <span>metro/ui Starter</span>
+        </a>
+        <div class="flex items-center gap-2">
+          <button type="button" data-depth-btn="flat" class="metro-btn metro-btn-secondary !py-1 !px-2.5 !text-xs" onclick="MetroUI.setDepth('flat')">Flat</button>
+          <button type="button" data-depth-btn="flat3d" class="metro-btn metro-btn-primary !py-1 !px-2.5 !text-xs" onclick="MetroUI.setDepth('flat3d')">Flat 3D</button>
+          <button type="button" data-blur-btn="on" class="metro-btn metro-btn-primary !py-1 !px-2.5 !text-xs" onclick="MetroUI.setBlur('on')">Blur On</button>
+          <button type="button" data-blur-btn="off" class="metro-btn metro-btn-secondary !py-1 !px-2.5 !text-xs" onclick="MetroUI.setBlur('off')">Solid</button>
+          <button type="button" class="metro-btn-icon" onclick="MetroUI.toggleTheme()" aria-label="Toggle theme">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          </button>
+          <a href="/" class="metro-btn metro-btn-primary !py-1.5 !px-3 !text-xs hidden sm:inline-flex">Docs ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Starter Content -->
+    <main class="max-w-5xl mx-auto px-5 py-14 space-y-10">
+      <div class="space-y-4">
+        <span class="metro-badge metro-badge-accent">Plain HTML Starter Kit</span>
+        <h1 class="metro-display-xl text-[var(--ink)]">
+          Start building<br />
+          <span class="metro-accent-text">with two files.</span>
+        </h1>
+        <p class="metro-lead max-w-xl">
+          Copy <code>metro-ui.css</code> and <code>metro-vanilla.js</code> into any HTML project,
+          then copy-paste snippets from the <strong>Plain HTML</strong> tab in the docs.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/#button" class="metro-btn metro-btn-primary">Browse Components in Docs</a>
+          <button type="button" class="metro-btn metro-btn-secondary" onclick="MetroUI.toast('Metro UI Vanilla JS is ready!')">Test Toast</button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="metro-tile metro-tile-accent min-h-[150px] p-5">
+          <span class="text-xs text-white/80">Accent Tile</span>
+          <span class="text-2xl font-light">Flat 3D</span>
+        </div>
+        <div class="metro-tile metro-tile-deep min-h-[150px] p-5">
+          <span class="text-xs text-white/75">Deep Tile</span>
+          <span class="text-2xl font-light">Inter Var</span>
+        </div>
+        <div class="metro-tile metro-tile-glass min-h-[150px] p-5">
+          <span class="text-xs text-[var(--ink-3)]">Glass Tile</span>
+          <span class="text-2xl font-light">Backdrop Blur</span>
+        </div>
+      </div>
+    </main>
+
+    <script src="./metro-vanilla.js"></script>
+  </body>
+</html>

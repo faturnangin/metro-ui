@@ -1,0 +1,27 @@
+{
+  "$schema": "./schema.json",
+  "name": "metro-ui",
+  "style": "flat3d-blur",
+  "font": "Inter Variable",
+  "tailwind": "v4",
+  "css": "src/styles/metro.css",
+  "components": [
+    { "name": "button", "title": "Button", "type": "ui", "files": ["src/react/Button.tsx"] },
+    { "name": "card", "title": "Card", "type": "ui", "files": ["src/react/Card.tsx", "src/react/Tile.tsx"] },
+    { "name": "form-input", "title": "Form and input", "type": "ui", "files": ["src/react/Input.tsx", "src/react/Switch.tsx", "src/react/ComponentsExtra.tsx"] },
+    { "name": "carousel", "title": "Carousel", "type": "ui", "files": ["src/react/ComponentsExtra.tsx"] },
+    { "name": "spinner", "title": "Spinner", "type": "ui", "files": ["src/react/ComponentsExtra.tsx"] },
+    { "name": "tab", "title": "Tab", "type": "ui", "files": ["src/react/Tabs.tsx"] },
+    { "name": "scroll-area", "title": "Scroll area", "type": "ui", "files": ["src/react/ComponentsExtra.tsx"] },
+    { "name": "calendar", "title": "Calendar", "type": "ui", "files": ["src/react/ComponentsExtra.tsx"] },
+    { "name": "collapsible", "title": "Collapsible", "type": "ui", "files": ["src/react/ComponentsExtra.tsx"] },
+    { "name": "dropdown", "title": "Dropdown", "type": "ui", "files": ["src/react/ComponentsExtra.tsx"] },
+    { "name": "slider", "title": "Slider", "type": "ui", "files": ["src/react/ComponentsExtra.tsx"] },
+    { "name": "avatar", "title": "Avatar", "type": "ui", "files": ["src/react/ComponentsExtra.tsx"] },
+    { "name": "accordion", "title": "Accordion", "type": "ui", "files": ["src/react/Accordion.tsx"] },
+    { "name": "toast", "title": "Toast", "type": "ui", "files": ["src/react/Modal.tsx"] },
+    { "name": "badge", "title": "Badge & Kbd", "type": "ui", "files": ["src/react/Badge.tsx"] },
+    { "name": "modal", "title": "Modal", "type": "ui", "files": ["src/react/Modal.tsx"] },
+    { "name": "catchup-demo", "title": "Catchup Approvals Workspace", "type": "block", "files": ["src/templates/CatchupDemo.tsx"] }
+  ]
+}

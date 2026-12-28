@@ -1,0 +1,206 @@
+/* ==========================================================================
+   Metro UI — Design Tokens
+   Supports:
+     [data-theme="light" | "dark"]
+     [data-depth="flat" | "flat3d"]
+     [data-blur="on" | "off"]
+     [data-palette="blue" | "teal" | "green" | "amber" | "rose" | "plum" | "violet" | "graphite"]
+   ========================================================================== */
+
+:root {
+  /* Typography — exact Unswitch variable font stack */
+  --font-sans: "Inter Variable", "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Geometry — crisp Metro radii */
+  --r-xs: 0.125rem;   /* 2px */
+  --r-page: 0.25rem;  /* 4px */
+  --r-tile: 0.25rem;  /* 4px */
+  --r-float: 0.5rem;  /* 8px */
+
+  /* Blur tokens */
+  --blur-strength: 18px;
+  --blur-nav: 16px;
+  --glass-saturate: 150%;
+
+  /* Light Mode Base (default) */
+  --bg: #eef3fb;
+  --bg-top: #f3f7fd;
+  --sunken: #e3ebf7;
+  --shape: #e2eaf7;
+  --shape-2: #dce6f6;
+  --surface: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.56);
+  --nav-glass: rgba(243, 247, 253, 0.68);
+  --raised: #ffffff;
+  --line: #d3ddec;
+  --line-strong: #9cb0cc;
+  --ink: #10213c;
+  --ink-2: #4f5d75;
+  --ink-3: #59667d;
+
+  /* Semantics */
+  --tile-deep: #10213c;
+  --tile-hot: #c2381f;
+  --tile-hot-soft: #fdebe8;
+  --ok: #09704f;
+  --ok-bg: #e6f8f1;
+  --warn: #8f5a05;
+  --warn-bg: #fff5df;
+  --bad: #bf2d32;
+  --bad-bg: #feeef0;
+
+  /* Shadows — Flat defaults */
+  --shadow-tile: none;
+  --shadow-card: none;
+  --shadow-btn: none;
+  --shadow-float: 0 2px 4px rgba(15, 26, 46, 0.05), 0 14px 32px -12px rgba(15, 26, 46, 0.22);
+  --shadow-overlay: 0 4px 8px rgba(15, 26, 46, 0.06), 0 24px 60px -18px rgba(15, 26, 46, 0.3);
+  --tile-sheen: none;
+  --tile-bevel: transparent;
+  --btn-sheen: none;
+
+  /* Default Palette: Blue */
+  --accent: #185ccc;
+  --accent-hover: #134cad;
+  --accent-soft: #d9e6ff;
+  --accent-line: #bcd2fb;
+  --brand: #5170ff;
+  --accent-ink: #ffffff;
+  --accent-edge: rgba(8, 30, 74, 0.28);
+}
+
+/* ---------- Dark Theme ---------- */
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --bg-top: #0e1628;
+  --sunken: #1a2640;
+  --shape: #131d33;
+  --shape-2: #17233c;
+  --surface: #151f35;
+  --surface-glass: rgba(21, 31, 53, 0.54);
+  --nav-glass: rgba(14, 22, 40, 0.66);
+  --raised: #1b2742;
+  --line: #263450;
+  --line-strong: #43567c;
+  --ink: #e8eefb;
+  --ink-2: #a9b6cf;
+  --ink-3: #8b99b5;
+
+  --tile-deep: #1e2d4d;
+  --tile-hot: #c2381f;
+  --tile-hot-soft: rgba(194, 56, 31, 0.18);
+  --ok: #34d399;
+  --ok-bg: rgba(9, 112, 79, 0.25);
+  --warn: #fbbf24;
+  --warn-bg: rgba(143, 90, 5, 0.25);
+  --bad: #f87171;
+  --bad-bg: rgba(191, 45, 50, 0.25);
+
+  --shadow-float: 0 2px 6px rgba(0, 0, 0, 0.35), 0 18px 36px -12px rgba(0, 0, 0, 0.55);
+  --shadow-overlay: 0 6px 14px rgba(0, 0, 0, 0.4), 0 28px 68px -18px rgba(0, 0, 0, 0.7);
+  --accent-edge: rgba(0, 0, 0, 0.42);
+}
+
+/* ---------- 8 Accent Palettes ---------- */
+[data-palette="blue"] {
+  --accent: #185ccc; --accent-hover: #134cad; --accent-soft: #d9e6ff; --accent-line: #bcd2fb; --brand: #5170ff;
+}
+[data-theme="dark"][data-palette="blue"] {
+  --accent: #4c86f7; --accent-hover: #6496fa; --accent-soft: rgba(76, 134, 247, 0.18); --accent-line: rgba(76, 134, 247, 0.42); --brand: #7089ff;
+}
+
+[data-palette="teal"] {
+  --accent: #0f766e; --accent-hover: #0d5f59; --accent-soft: #d5f3ef; --accent-line: #a7e4dc; --brand: #14b8a6;
+}
+[data-theme="dark"][data-palette="teal"] {
+  --accent: #14b8a6; --accent-hover: #2dd4bf; --accent-soft: rgba(20, 184, 166, 0.18); --accent-line: rgba(20, 184, 166, 0.42); --brand: #2dd4bf;
+}
+
+[data-palette="green"] {
+  --accent: #15803d; --accent-hover: #116631; --accent-soft: #dcfce7; --accent-line: #a7f3c3; --brand: #22c55e;
+}
+[data-theme="dark"][data-palette="green"] {
+  --accent: #22c55e; --accent-hover: #4ade80; --accent-soft: rgba(34, 197, 94, 0.18); --accent-line: rgba(34, 197, 94, 0.42); --brand: #4ade80;
+}
+
+[data-palette="amber"] {
+  --accent: #b45309; --accent-hover: #92400e; --accent-soft: #fef3c7; --accent-line: #fcd34d; --brand: #f59e0b;
+}
+[data-theme="dark"][data-palette="amber"] {
+  --accent: #d97706; --accent-hover: #f59e0b; --accent-soft: rgba(217, 119, 6, 0.2); --accent-line: rgba(217, 119, 6, 0.45); --brand: #f59e0b;
+}
+
+[data-palette="rose"] {
+  --accent: #be123c; --accent-hover: #9f1239; --accent-soft: #ffe4e6; --accent-line: #fda4af; --brand: #f43f5e;
+}
+[data-theme="dark"][data-palette="rose"] {
+  --accent: #e11d48; --accent-hover: #f43f5e; --accent-soft: rgba(225, 29, 72, 0.2); --accent-line: rgba(225, 29, 72, 0.45); --brand: #fb7185;
+}
+
+[data-palette="plum"] {
+  --accent: #86198f; --accent-hover: #701a75; --accent-soft: #fae8ff; --accent-line: #f0abfc; --brand: #c026d3;
+}
+[data-theme="dark"][data-palette="plum"] {
+  --accent: #c026d3; --accent-hover: #d946ef; --accent-soft: rgba(192, 38, 211, 0.2); --accent-line: rgba(192, 38, 211, 0.45); --brand: #e879f9;
+}
+
+[data-palette="violet"] {
+  --accent: #5b21b6; --accent-hover: #4c1d95; --accent-soft: #ede9fe; --accent-line: #c4b5fd; --brand: #7c3aed;
+}
+[data-theme="dark"][data-palette="violet"] {
+  --accent: #7c3aed; --accent-hover: #8b5cf6; --accent-soft: rgba(124, 58, 237, 0.22); --accent-line: rgba(124, 58, 237, 0.48); --brand: #a78bfa;
+}
+
+[data-palette="graphite"] {
+  --accent: #334155; --accent-hover: #1e293b; --accent-soft: #e2e8f0; --accent-line: #cbd5e1; --brand: #475569;
+}
+[data-theme="dark"][data-palette="graphite"] {
+  --accent: #64748b; --accent-hover: #94a3b8; --accent-soft: rgba(100, 116, 139, 0.24); --accent-line: rgba(148, 163, 184, 0.42); --brand: #94a3b8;
+}
+
+/* ---------- Flat 3D Depth Mode ---------- */
+[data-depth="flat3d"] {
+  --tile-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(0, 0, 0, 0.06) 100%);
+  --btn-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, transparent 60%);
+  --tile-bevel: rgba(255, 255, 255, 0.22);
+  --shadow-tile:
+    0 1px 0 inset rgba(255, 255, 255, 0.2),
+    0 -2px 0 inset rgba(0, 0, 0, 0.18),
+    0 6px 14px -6px rgba(15, 26, 46, 0.24),
+    0 18px 34px -18px rgba(15, 26, 46, 0.28);
+  --shadow-card:
+    0 1px 0 inset rgba(255, 255, 255, 0.6),
+    0 2px 6px rgba(15, 26, 46, 0.05),
+    0 10px 24px -14px rgba(15, 26, 46, 0.18);
+  --shadow-btn:
+    0 1px 0 inset rgba(255, 255, 255, 0.24),
+    0 -2px 0 inset rgba(0, 0, 0, 0.18),
+    0 4px 10px -4px rgba(15, 26, 46, 0.25);
+}
+
+[data-theme="dark"][data-depth="flat3d"] {
+  --tile-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(0, 0, 0, 0.18) 100%);
+  --shadow-tile:
+    0 1px 0 inset rgba(255, 255, 255, 0.14),
+    0 -2px 0 inset rgba(0, 0, 0, 0.35),
+    0 10px 22px -10px rgba(0, 0, 0, 0.55),
+    0 22px 44px -20px rgba(0, 0, 0, 0.65);
+  --shadow-card:
+    0 1px 0 inset rgba(255, 255, 255, 0.07),
+    0 4px 12px rgba(0, 0, 0, 0.28),
+    0 14px 30px -16px rgba(0, 0, 0, 0.45);
+  --shadow-btn:
+    0 1px 0 inset rgba(255, 255, 255, 0.16),
+    0 -2px 0 inset rgba(0, 0, 0, 0.36),
+    0 6px 14px -6px rgba(0, 0, 0, 0.48);
+}
+
+/* ---------- Blur Off Override ---------- */
+[data-blur="off"] {
+  --blur-strength: 0px;
+  --blur-nav: 0px;
+  --glass-saturate: 100%;
+  --surface-glass: var(--surface);
+  --nav-glass: var(--bg-top);
+}

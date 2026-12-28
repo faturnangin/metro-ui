@@ -1,0 +1,28 @@
+{
+  "name": "metro-ui",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Modern Metro / Swiss-editorial UI library & website template for Plain HTML and React, built with Tailwind CSS, Flat / Flat 3D depth modes, and background blur support.",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:css && vite build",
+    "build:css": "npx @tailwindcss/cli -i ./src/styles/metro.css -o ./html/metro-ui.css --minify",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.4.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.2.0"
+  }
+}
