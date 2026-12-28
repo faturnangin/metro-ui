@@ -19,9 +19,9 @@
   --r-float: 0.5rem;  /* 8px */
 
   /* Blur tokens */
-  --blur-strength: 18px;
-  --blur-nav: 16px;
-  --glass-saturate: 150%;
+  --blur-strength: 20px;
+  --blur-nav: 18px;
+  --glass-saturate: 155%;
 
   /* Light Mode Base (default) */
   --bg: #eef3fb;
@@ -30,8 +30,9 @@
   --shape: #e2eaf7;
   --shape-2: #dce6f6;
   --surface: #ffffff;
-  --surface-glass: rgba(255, 255, 255, 0.56);
-  --nav-glass: rgba(243, 247, 253, 0.68);
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --menu-glass: rgba(255, 255, 255, 0.92);
+  --nav-glass: rgba(243, 247, 253, 0.80);
   --raised: #ffffff;
   --line: #d3ddec;
   --line-strong: #9cb0cc;
@@ -78,8 +79,9 @@
   --shape: #131d33;
   --shape-2: #17233c;
   --surface: #151f35;
-  --surface-glass: rgba(21, 31, 53, 0.54);
-  --nav-glass: rgba(14, 22, 40, 0.66);
+  --surface-glass: rgba(21, 31, 53, 0.76);
+  --menu-glass: rgba(17, 25, 43, 0.92);
+  --nav-glass: rgba(14, 22, 40, 0.78);
   --raised: #1b2742;
   --line: #263450;
   --line-strong: #43567c;
@@ -202,5 +204,6 @@
   --blur-nav: 0px;
   --glass-saturate: 100%;
   --surface-glass: var(--surface);
+  --menu-glass: var(--raised);
   --nav-glass: var(--bg-top);
 }

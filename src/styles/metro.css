@@ -454,12 +454,12 @@
 
 /* Floating Composer / Popover / Modal / Toast */
 .metro-float {
-  background: var(--surface-glass);
+  background: var(--menu-glass);
   -webkit-backdrop-filter: blur(var(--blur-strength)) saturate(var(--glass-saturate));
   backdrop-filter: blur(var(--blur-strength)) saturate(var(--glass-saturate));
   border: 1px solid var(--line);
   border-radius: var(--r-float);
-  box-shadow: var(--shadow-float);
+  box-shadow: var(--shadow-overlay);
 }
 
 .metro-modal-backdrop {
@@ -638,14 +638,14 @@
 /* Dropdown Popover */
 .metro-dropdown {
   min-width: 13.5rem;
-  background: var(--surface-glass);
+  background: var(--menu-glass);
   -webkit-backdrop-filter: blur(var(--blur-strength)) saturate(var(--glass-saturate));
   backdrop-filter: blur(var(--blur-strength)) saturate(var(--glass-saturate));
   border: 1px solid var(--line);
   border-radius: var(--r-float);
-  box-shadow: var(--shadow-float);
+  box-shadow: var(--shadow-overlay);
   padding: 0.35rem;
-  z-index: 60;
+  z-index: 70;
 }
 .metro-dropdown-item {
   width: 100%;
@@ -803,7 +803,7 @@
 }
 
 .metro-page-enter {
-  animation: metro-turnstile-in 320ms var(--metro-ease) both;
+  animation: metro-turnstile-in 300ms var(--metro-ease);
 }
 
 /* Staggered Tile Entrance (Start screen cascade) */
@@ -890,7 +890,7 @@
 .metro-float,
 .metro-dropdown,
 .metro-modal {
-  animation: metro-pop-in 210ms var(--metro-ease) both;
+  animation: metro-pop-in 190ms var(--metro-ease);
 }
 
 /* Smooth Sidebar Active Pill Slide */
