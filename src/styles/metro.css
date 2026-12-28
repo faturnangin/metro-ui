@@ -860,6 +860,36 @@
 .metro-animate-tile:nth-child(9) { animation-delay: 440ms; }
 .metro-animate-tile:nth-child(10) { animation-delay: 495ms; }
 
+/* Live Tile Peek Slide (clean absolute dual-face architecture) */
+.metro-tile-peek {
+  position: relative;
+  overflow: hidden;
+  padding: 0 !important;
+}
+.metro-tile-peek-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 380ms var(--metro-ease);
+}
+.metro-tile-peek-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.metro-tile-peek-face-back {
+  transform: translateY(100%);
+}
+.metro-tile-peek:hover .metro-tile-peek-inner {
+  animation: none !important;
+  transform: translateY(-100%) !important;
+}
+
 /* Authentic Windows 8 Live Tile Auto-Peek (cycles every 6s) */
 @keyframes metro-live-peek {
   0%, 38% { transform: translateY(0); }
@@ -868,10 +898,6 @@
 }
 .metro-tile-live-peek .metro-tile-peek-inner {
   animation: metro-live-peek 6.5s var(--metro-ease) infinite;
-}
-.metro-tile-live-peek:hover .metro-tile-peek-inner {
-  animation-play-state: paused;
-  transform: translateY(-100%);
 }
 
 /* Edit Mode Tile Jiggle (Windows Phone / Start screen customize mode) */
@@ -973,18 +999,6 @@
 }
 .metro-nav-row:active {
   transform: scale(0.98);
-}
-
-/* Live Tile Peek Slide (optional class for dual-content tiles) */
-.metro-tile-peek {
-  position: relative;
-  overflow: hidden;
-}
-.metro-tile-peek-inner {
-  transition: transform 360ms var(--metro-ease);
-}
-.metro-tile-peek:hover .metro-tile-peek-inner {
-  transform: translateY(-100%);
 }
 
 /* Respect Reduced Motion Accessibility */

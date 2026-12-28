@@ -1185,15 +1185,16 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
     <div class="text-2xl font-light">Beta shifts to March 9</div>
     <span class="text-xs font-semibold">▶ 2:14</span>
   </div>
-  <div class="metro-tile metro-tile-deep col-span-2 row-span-1 p-4 metro-animate-tile metro-tile-peek">
-    <div class="metro-tile-peek-inner h-full flex flex-col justify-between">
-      <div class="h-full shrink-0 flex flex-col justify-between">
-        <span class="text-3xl font-light">4</span>
-        <span class="text-xs text-white/85">Mail · Hover to peek</span>
+  <div class="metro-tile metro-tile-deep col-span-2 row-span-1 metro-animate-tile metro-tile-peek metro-tile-live-peek">
+    <div class="metro-tile-peek-inner">
+      <div class="metro-tile-peek-face">
+        <span class="text-3xl font-light leading-none">4</span>
+        <span class="text-xs text-white/85">Mail · Hover to peek ↑</span>
       </div>
-      <div class="h-full shrink-0 flex flex-col justify-center text-xs">
-        <div class="font-semibold">Maya Okafor</div>
-        <div class="text-white/75 truncate">Re: Beta launch checklist ready...</div>
+      <div class="metro-tile-peek-face metro-tile-peek-face-back justify-center gap-1">
+        <div class="text-[0.7rem] uppercase tracking-wider text-white/65 font-semibold">Latest message</div>
+        <div class="text-sm font-semibold">Maya Okafor</div>
+        <div class="text-xs text-white/80 truncate">Re: Beta launch checklist ready...</div>
       </div>
     </div>
   </div>

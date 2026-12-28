@@ -115,26 +115,32 @@ export const WindowsStartScreenBlock: React.FC<{ onToast: (msg: string) => void 
           </div>
         </Tile>
 
-        {/* Live Tile Peek: Mail (auto-cycles + hover) */}
+        {/* Live Tile Peek: Mail (auto-cycles + instant hover peek) */}
         <Tile
           variant="deep"
-          className={`col-span-2 row-span-1 p-4 metro-animate-tile metro-tile-peek metro-tile-live-peek cursor-pointer ${editMode ? 'metro-tile-jiggle ring-2 ring-white/50' : ''}`}
+          className={`col-span-2 row-span-1 metro-animate-tile metro-tile-peek metro-tile-live-peek cursor-pointer ${editMode ? 'metro-tile-jiggle ring-2 ring-white/50' : ''}`}
           onClick={() => onToast('Opened Mail (4 unread).')}
         >
-          <div className="metro-tile-peek-inner h-full flex flex-col justify-between">
-            <div className="h-full shrink-0 flex flex-col justify-between">
+          <div className="metro-tile-peek-inner">
+            <div className="metro-tile-peek-face">
               <div className="flex items-start justify-between">
                 <span className="text-3xl font-light leading-none">4</span>
                 <IconMail size={18} className="text-white/70" />
               </div>
               <div className="flex items-center justify-between text-xs text-white/85">
                 <span>Mail · Unread</span>
-                <span className="text-white/60">Hover to peek</span>
+                <span className="text-white/60">Hover to peek ↑</span>
               </div>
             </div>
-            <div className="h-full shrink-0 flex flex-col justify-center gap-1 text-xs text-white/90">
-              <div className="font-semibold">Maya Okafor</div>
-              <div className="text-white/75 truncate">Re: Beta launch checklist ready for review...</div>
+            <div className="metro-tile-peek-face metro-tile-peek-face-back justify-center gap-1.5">
+              <div className="flex items-center justify-between text-[0.7rem] uppercase tracking-wider text-white/65 font-semibold">
+                <span>Latest message</span>
+                <IconMail size={13} />
+              </div>
+              <div className="text-sm font-semibold text-white">Maya Okafor</div>
+              <div className="text-xs text-white/80 truncate">
+                Re: Beta launch checklist ready for review...
+              </div>
             </div>
           </div>
         </Tile>
