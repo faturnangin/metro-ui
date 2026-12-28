@@ -756,6 +756,89 @@
   border-radius: 0;
 }
 
+/* Data Table & Pagination */
+.metro-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-page);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.metro-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+.metro-table thead tr {
+  background: var(--sunken);
+  border-bottom: 1px solid var(--line);
+}
+.metro-table th {
+  padding: 0.7rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.metro-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  vertical-align: middle;
+}
+.metro-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.metro-table tbody tr:hover {
+  background: color-mix(in oklab, var(--sunken) 55%, transparent);
+}
+.metro-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+.metro-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.metro-page-btn:hover:not(:disabled) {
+  background: var(--sunken);
+  border-color: var(--line-strong);
+}
+.metro-page-btn[data-active="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.metro-page-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
 /* Calendar Day Cell */
 .metro-cal-day {
   display: flex;

@@ -275,6 +275,55 @@
     renderTime();
   }
 
+  function initTablePagination(wrap) {
+    const tbody = wrap.querySelector('tbody');
+    if (!tbody) return;
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    const info = wrap.querySelector('[data-page-info]');
+    const sizeSel = wrap.querySelector('[data-page-size]');
+    const numsWrap = wrap.querySelector('[data-page-nums]');
+    const prevBtn = wrap.querySelector('[data-page-prev]');
+    const nextBtn = wrap.querySelector('[data-page-next]');
+    let page = 1;
+    let pageSize = Number(wrap.dataset.pageSize || sizeSel?.value || 5);
+
+    function render() {
+      const total = rows.length;
+      const totalPages = Math.max(1, Math.ceil(total / pageSize));
+      page = Math.min(Math.max(1, page), totalPages);
+      const start = (page - 1) * pageSize;
+      const end = Math.min(start + pageSize, total);
+      rows.forEach((tr, i) => {
+        tr.hidden = i < start || i >= end;
+      });
+      if (info) info.textContent = `Showing ${total === 0 ? 0 : start + 1}–${end} of ${total}`;
+      if (prevBtn) prevBtn.disabled = page <= 1;
+      if (nextBtn) nextBtn.disabled = page >= totalPages;
+      if (numsWrap) {
+        numsWrap.innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1)
+          .map((n) => `<button type="button" class="metro-page-btn" data-page-num="${n}" data-active="${n === page}">${n}</button>`)
+          .join('');
+      }
+    }
+
+    wrap.addEventListener('click', (e) => {
+      if (e.target.closest('[data-page-prev]')) { page--; render(); }
+      else if (e.target.closest('[data-page-next]')) { page++; render(); }
+      else {
+        const numBtn = e.target.closest('[data-page-num]');
+        if (numBtn) { page = Number(numBtn.dataset.pageNum); render(); }
+      }
+    });
+    if (sizeSel) {
+      sizeSel.addEventListener('change', () => {
+        pageSize = Number(sizeSel.value);
+        page = 1;
+        render();
+      });
+    }
+    render();
+  }
+
   function initSearchableSelect(wrap) {
     const label = wrap.querySelector('[data-ss-label]');
     const input = wrap.querySelector('[data-ss-search]');
@@ -334,6 +383,7 @@
     document.querySelectorAll('[data-metro-daterange]').forEach(initDateRangePicker);
     document.querySelectorAll('[data-metro-datetime]').forEach(initDateTimePicker);
     document.querySelectorAll('[data-searchable-select]').forEach(initSearchableSelect);
+    document.querySelectorAll('[data-metro-table]').forEach(initTablePagination);
     document.querySelectorAll('[data-metro-carousel]').forEach(initCarousel);
 
     // Slider live readouts

@@ -25,6 +25,9 @@ export { Modal, Toast } from './Modal';
 export { Navbar } from './Navbar';
 export type { NavLink } from './Navbar';
 
+export { DataTable } from './Table';
+export type { TableColumn, DataTableProps } from './Table';
+
 export {
   Spinner,
   Slider,

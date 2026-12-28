@@ -21,6 +21,7 @@ import {
   Carousel,
   Checkbox,
   Collapsible,
+  DataTable,
   DateRangePicker,
   DateTimePicker,
   Dropdown,
@@ -299,6 +300,65 @@ const ToastModalPreview: React.FC<{ onToast: (msg: string) => void }> = ({ onToa
           <Button variant="primary" size="sm" onClick={() => { setOpen(false); onToast('Saved.'); }}>Save</Button>
         </div>
       </Modal>
+    </div>
+  );
+};
+
+const TABLE_ROWS = [
+  { id: 1, name: 'Maya Okafor', role: 'Design Lead', status: 'Active', updated: '2m ago' },
+  { id: 2, name: 'Jonas Weber', role: 'Frontend Eng', status: 'Pending', updated: '18m ago' },
+  { id: 3, name: 'Nadia Patel', role: 'Product Manager', status: 'Active', updated: '1h ago' },
+  { id: 4, name: 'David Chen', role: 'Systems Arch', status: 'Active', updated: '3h ago' },
+  { id: 5, name: 'Siti Rahma', role: 'QA Engineer', status: 'Paused', updated: 'Yesterday' },
+  { id: 6, name: 'Lucas Meyer', role: 'DevOps', status: 'Active', updated: 'Dec 26' },
+  { id: 7, name: 'Amina Yusuf', role: 'UX Researcher', status: 'Pending', updated: 'Dec 25' },
+  { id: 8, name: 'Tomoko Sato', role: 'Data Analyst', status: 'Active', updated: 'Dec 24' },
+  { id: 9, name: 'Budi Santoso', role: 'Backend Eng', status: 'Paused', updated: 'Dec 23' },
+  { id: 10, name: 'Clara Silva', role: 'Brand Designer', status: 'Active', updated: 'Dec 22' },
+];
+
+const TablePreview: React.FC = () => {
+  const [query, setQuery] = useState('');
+  const filtered = TABLE_ROWS.filter(
+    (r) =>
+      r.name.toLowerCase().includes(query.toLowerCase()) ||
+      r.role.toLowerCase().includes(query.toLowerCase())
+  );
+
+  return (
+    <div className="w-full space-y-6 text-left">
+      <div className="space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="metro-eyebrow">Paginated Data Table</div>
+          <Input
+            placeholder="Filter by name or role..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            className="!w-60 !py-1.5 !text-xs"
+          />
+        </div>
+
+        <DataTable
+          data={filtered}
+          paginated
+          pageSize={4}
+          pageSizeOptions={[4, 6, 10]}
+          columns={[
+            { key: 'name', label: 'Member', render: (r) => <span className="font-medium">{r.name}</span> },
+            { key: 'role', label: 'Role', render: (r) => <span className="text-[var(--ink-2)]">{r.role}</span> },
+            {
+              key: 'status',
+              label: 'Status',
+              render: (r) => (
+                <Badge variant={r.status === 'Active' ? 'ok' : r.status === 'Pending' ? 'warn' : 'neutral'}>
+                  {r.status}
+                </Badge>
+              ),
+            },
+            { key: 'updated', label: 'Updated', align: 'right', render: (r) => <span className="text-xs text-[var(--ink-3)] tabular-nums">{r.updated}</span> },
+          ]}
+        />
+      </div>
     </div>
   );
 };
@@ -1167,6 +1227,83 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
         <Kbd>⌘ K</Kbd>
       </div>
     ),
+  },
+  {
+    id: 'table',
+    title: 'Table',
+    category: 'Components',
+    description: 'Clean Metro hairline data table with hover rows, status badges, rows-per-page selector, and interactive pagination.',
+    cli: 'node scripts/add.mjs table',
+    cssClasses: ['.metro-table-wrap', '.metro-table', '.metro-pagination', '.metro-page-btn'],
+    reactCode: `import { DataTable, Badge } from './react';
+
+const rows = [
+  { id: 1, name: 'Maya Okafor', role: 'Design Lead', status: 'Active', updated: '2m ago' },
+  { id: 2, name: 'Jonas Weber', role: 'Frontend Eng', status: 'Pending', updated: '18m ago' },
+];
+
+<DataTable
+  data={rows}
+  paginated
+  pageSize={4}
+  pageSizeOptions={[4, 6, 10]}
+  columns={[
+    { key: 'name', label: 'Member' },
+    { key: 'role', label: 'Role' },
+    { key: 'status', label: 'Status', render: (r) => <Badge variant="ok">{r.status}</Badge> },
+    { key: 'updated', label: 'Updated', align: 'right' },
+  ]}
+/>`,
+    htmlCode: `<!-- Paginated Metro Data Table (auto-initialized by metro-vanilla.js) -->
+<div class="metro-table-wrap metro-scroll" data-metro-table data-page-size="4">
+  <table class="metro-table">
+    <thead>
+      <tr>
+        <th>Member</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th style="text-align:right">Updated</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="font-medium">Maya Okafor</td><td class="text-[var(--ink-2)]">Design Lead</td><td><span class="metro-badge metro-badge-ok">Active</span></td><td style="text-align:right" class="text-xs text-[var(--ink-3)]">2m ago</td></tr>
+      <tr><td class="font-medium">Jonas Weber</td><td class="text-[var(--ink-2)]">Frontend Eng</td><td><span class="metro-badge metro-badge-warn">Pending</span></td><td style="text-align:right" class="text-xs text-[var(--ink-3)]">18m ago</td></tr>
+      <tr><td class="font-medium">Nadia Patel</td><td class="text-[var(--ink-2)]">Product Manager</td><td><span class="metro-badge metro-badge-ok">Active</span></td><td style="text-align:right" class="text-xs text-[var(--ink-3)]">1h ago</td></tr>
+      <tr><td class="font-medium">David Chen</td><td class="text-[var(--ink-2)]">Systems Arch</td><td><span class="metro-badge metro-badge-ok">Active</span></td><td style="text-align:right" class="text-xs text-[var(--ink-3)]">3h ago</td></tr>
+      <tr><td class="font-medium">Siti Rahma</td><td class="text-[var(--ink-2)]">QA Engineer</td><td><span class="metro-badge metro-badge-neutral">Paused</span></td><td style="text-align:right" class="text-xs text-[var(--ink-3)]">Yesterday</td></tr>
+      <tr><td class="font-medium">Lucas Meyer</td><td class="text-[var(--ink-2)]">DevOps</td><td><span class="metro-badge metro-badge-ok">Active</span></td><td style="text-align:right" class="text-xs text-[var(--ink-3)]">Dec 26</td></tr>
+      <tr><td class="font-medium">Amina Yusuf</td><td class="text-[var(--ink-2)]">UX Researcher</td><td><span class="metro-badge metro-badge-warn">Pending</span></td><td style="text-align:right" class="text-xs text-[var(--ink-3)]">Dec 25</td></tr>
+      <tr><td class="font-medium">Tomoko Sato</td><td class="text-[var(--ink-2)]">Data Analyst</td><td><span class="metro-badge metro-badge-ok">Active</span></td><td style="text-align:right" class="text-xs text-[var(--ink-3)]">Dec 24</td></tr>
+      <tr><td class="font-medium">Budi Santoso</td><td class="text-[var(--ink-2)]">Backend Eng</td><td><span class="metro-badge metro-badge-neutral">Paused</span></td><td style="text-align:right" class="text-xs text-[var(--ink-3)]">Dec 23</td></tr>
+      <tr><td class="font-medium">Clara Silva</td><td class="text-[var(--ink-2)]">Brand Designer</td><td><span class="metro-badge metro-badge-ok">Active</span></td><td style="text-align:right" class="text-xs text-[var(--ink-3)]">Dec 22</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Pagination Footer -->
+  <div class="metro-pagination">
+    <div class="flex items-center gap-3">
+      <span data-page-info class="tabular-nums">Showing 1–4 of 10</span>
+      <select class="metro-select !w-auto !py-1 !pl-2 !pr-7 !text-xs" data-page-size aria-label="Rows per page">
+        <option value="4" selected>4 / page</option>
+        <option value="6">6 / page</option>
+        <option value="10">10 / page</option>
+      </select>
+    </div>
+    <div class="flex items-center gap-1">
+      <button type="button" class="metro-page-btn" data-page-prev aria-label="Previous page">‹</button>
+      <div class="flex items-center gap-1" data-page-nums></div>
+      <button type="button" class="metro-page-btn" data-page-next aria-label="Next page">›</button>
+    </div>
+  </div>
+</div>`,
+    props: [
+      { name: 'columns', type: 'TableColumn<T>[]', defaultVal: '[]', description: 'Column definitions with key, label, align, and optional render function.' },
+      { name: 'data', type: 'T[]', defaultVal: '[]', description: 'Array of row objects with unique id.' },
+      { name: 'paginated', type: 'boolean', defaultVal: 'false', description: 'Enables bottom pagination controls.' },
+      { name: 'pageSize', type: 'number', defaultVal: '5', description: 'Initial number of rows per page.' },
+      { name: 'pageSizeOptions', type: 'number[]', defaultVal: '[5, 10, 20]', description: 'Options shown in the rows-per-page selector.' },
+    ],
+    renderPreview: () => <TablePreview />,
   },
   // ---------- BLOCKS ----------
   {
