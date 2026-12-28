@@ -324,10 +324,49 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
   <Button variant="secondary"><RefreshCw size={15} className="animate-spin" /> Syncing</Button>
   <Button variant="icon" aria-label="Mail"><Mail size={16} /></Button>
 </div>`,
-    htmlCode: `<button class="metro-btn metro-btn-primary">Primary</button>
-<button class="metro-btn metro-btn-secondary">Secondary</button>
-<button class="metro-btn metro-btn-danger">Approval</button>
-<button class="metro-btn metro-btn-ghost">Ghost</button>`,
+    htmlCode: `<!-- Standard Buttons -->
+<div class="flex flex-wrap items-center gap-2.5">
+  <button type="button" class="metro-btn metro-btn-primary">Primary</button>
+  <button type="button" class="metro-btn metro-btn-secondary">Secondary</button>
+  <button type="button" class="metro-btn metro-btn-danger">Approval</button>
+  <button type="button" class="metro-btn metro-btn-ghost">Ghost</button>
+  <button type="button" class="metro-btn metro-btn-primary" disabled>Disabled</button>
+</div>
+
+<!-- Lucide Icon Buttons (include https://unpkg.com/lucide@latest) -->
+<div class="flex flex-wrap items-center gap-2.5 mt-4">
+  <button type="button" class="metro-btn metro-btn-primary">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+    Send email
+  </button>
+  <button type="button" class="metro-btn metro-btn-secondary">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+    Download
+  </button>
+  <button type="button" class="metro-btn metro-btn-primary">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+    New project
+  </button>
+  <button type="button" class="metro-btn metro-btn-danger">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+    Delete
+  </button>
+  <button type="button" class="metro-btn-icon" aria-label="Mail">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+  </button>
+</div>
+
+<!-- Animated Spinning Icon Buttons -->
+<div class="flex flex-wrap items-center gap-2.5 mt-4">
+  <button type="button" class="metro-btn metro-btn-primary" disabled>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="animate-spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+    Sending...
+  </button>
+  <button type="button" class="metro-btn metro-btn-secondary">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="animate-spin"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+    Syncing
+  </button>
+</div>`,
     props: [
       { name: 'variant', type: "'primary' | 'secondary' | 'ghost' | 'danger' | 'icon'", defaultVal: "'primary'", description: 'Visual style.' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", defaultVal: "'md'", description: 'Button size scale.' },
@@ -380,9 +419,48 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
   <span className="text-2xl font-light">3:00 PM</span>
   <span className="text-xs text-white/80">Unload the kiln</span>
 </Tile>`,
-    htmlCode: `<div class="metro-tile metro-tile-deep p-5">
-  <span class="text-2xl font-light">3:00 PM</span>
-  <span class="text-xs text-white/80">Unload the kiln</span>
+    htmlCode: `<!-- Metro Live Tile Mosaic -->
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+  <div class="metro-tile metro-tile-accent sm:col-span-7 min-h-[175px] p-5">
+    <span class="text-xs text-white/85">Morning brief</span>
+    <div class="text-2xl font-light">Beta shifts to March 9</div>
+    <span class="text-xs font-semibold text-white/90">▶ 2:14</span>
+  </div>
+  <div class="sm:col-span-5 flex flex-col gap-3">
+    <div class="metro-tile metro-tile-deep flex-1 p-4">
+      <span class="text-2xl font-light">3:00 PM</span>
+      <span class="text-xs text-white/80">Unload the kiln · Kiln room</span>
+    </div>
+    <div class="metro-tile metro-tile-glass flex-1 p-4">
+      <span class="text-2xl font-light">4</span>
+      <span class="text-xs text-[var(--ink-2)]">Unread inbox items</span>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive Approval Card (handled by metro-vanilla.js) -->
+<div class="metro-approval-card p-5 mt-4" data-status="pending">
+  <div class="flex items-start justify-between gap-2 mb-3">
+    <div>
+      <h4 class="text-[0.98rem] font-semibold">Send email</h4>
+      <p class="text-xs text-[var(--ink-3)]">From you@example.com · Ask first</p>
+    </div>
+    <span class="metro-badge metro-badge-hot" data-approval-badge>Needs your OK</span>
+  </div>
+  <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs mb-3">
+    <dt class="text-[var(--ink-3)] font-medium">To</dt>
+    <dd>maya.patel@northwind.example</dd>
+    <dt class="text-[var(--ink-3)] font-medium">Subject</dt>
+    <dd>Re: Beta timeline shift to March 9</dd>
+  </dl>
+  <div class="rounded-[var(--r-page)] bg-[var(--sunken)] border border-[var(--line)] p-3 text-sm mb-4">
+    Confirming we've moved the beta launch target to March 9 so the onboarding checklist finishes cleanly.
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <button type="button" class="metro-btn metro-btn-primary !py-1.5 !px-3 !text-xs" data-approval-action="approve">Send</button>
+    <button type="button" class="metro-btn metro-btn-secondary !py-1.5 !px-3 !text-xs" data-approval-action="hold">Ask for changes</button>
+    <button type="button" class="metro-btn metro-btn-ghost !py-1.5 !px-3 !text-xs" data-approval-action="reject">Don't send</button>
+  </div>
 </div>`,
     props: [
       { name: 'variant', type: "'accent' | 'deep' | 'hot' | 'surface' | 'glass'", defaultVal: "'surface'", description: 'Tile surface variant.' },
@@ -407,9 +485,91 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
   <Switch checked={blur} onChange={setBlur} label="Glass blur" />
   <Button type="submit">Save</Button>
 </form>`,
-    htmlCode: `<input class="metro-input" placeholder="Project name" />
-<select class="metro-select"><option>Ask first</option></select>
-<textarea class="metro-input" placeholder="Notes..."></textarea>`,
+    htmlCode: `<form class="max-w-lg space-y-5" onsubmit="event.preventDefault(); MetroUI.toast('Settings saved!');">
+  <!-- Search Button -->
+  <button type="button" data-open-modal="search-modal"
+    class="w-full flex items-center justify-between px-3 py-2 rounded-[var(--r-page)] bg-[var(--surface)] border border-[var(--line)] text-sm text-[var(--ink-3)]">
+    <span>Search</span>
+    <kbd class="metro-kbd">Ctrl K</kbd>
+  </button>
+
+  <!-- Input & Styled Select -->
+  <div class="grid sm:grid-cols-2 gap-4">
+    <div class="space-y-1.5">
+      <label class="text-xs font-semibold">Project name</label>
+      <input type="text" class="metro-input" placeholder="e.g. Metro Design System" />
+    </div>
+    <div class="space-y-1.5">
+      <label class="text-xs font-semibold">Standard Select</label>
+      <select class="metro-select">
+        <option>Ask first</option>
+        <option>Read only</option>
+        <option>Read and write</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Searchable Select (Combobox) -->
+  <div class="relative space-y-1.5" data-dropdown-wrap>
+    <label class="text-xs font-semibold">Searchable Select (Combobox)</label>
+    <button type="button" data-dropdown-trigger class="metro-input flex items-center justify-between text-left cursor-pointer">
+      <span>Jakarta</span>
+      <span class="text-xs text-[var(--ink-3)]">▾</span>
+    </button>
+    <div hidden data-dropdown-menu class="metro-dropdown absolute left-0 right-0 mt-1.5 space-y-1.5 !p-2">
+      <input type="text" class="metro-input !py-1.5 !text-xs" placeholder="Search city..." />
+      <div class="max-h-44 overflow-y-auto metro-scroll space-y-0.5">
+        <button type="button" class="metro-dropdown-item">Jakarta</button>
+        <button type="button" class="metro-dropdown-item">Bandung</button>
+        <button type="button" class="metro-dropdown-item">Surabaya</button>
+        <button type="button" class="metro-dropdown-item">Singapore</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Textarea -->
+  <div class="space-y-1.5">
+    <label class="text-xs font-semibold">Notes</label>
+    <textarea class="metro-input min-h-[84px]" placeholder="Add context or instructions..."></textarea>
+  </div>
+
+  <!-- Checkboxes, Switch & Radio Group -->
+  <div class="grid sm:grid-cols-2 gap-4 pt-3 border-t border-[var(--line)]">
+    <div class="space-y-2.5">
+      <label class="flex items-center gap-2 text-sm cursor-pointer">
+        <input type="checkbox" class="metro-checkbox" checked />
+        <span>Require OK before send</span>
+      </label>
+      <label class="flex items-center gap-2 text-sm cursor-pointer">
+        <input type="checkbox" class="metro-checkbox" />
+        <span>Email summary digest</span>
+      </label>
+      <label class="inline-flex items-center gap-2.5 cursor-pointer">
+        <button type="button" role="switch" aria-checked="true" data-checked="true" class="metro-switch">
+          <span class="metro-switch-thumb"></span>
+        </button>
+        <span class="text-sm font-medium">Glass blur enabled</span>
+      </label>
+    </div>
+
+    <div class="space-y-2" role="radiogroup">
+      <label class="flex items-start gap-2.5 text-sm cursor-pointer">
+        <input type="radio" name="perm-role" value="readonly" class="metro-radio mt-0.5" />
+        <span><strong class="block font-medium">Read only</strong><small class="text-xs text-[var(--ink-3)]">Inspect data safely</small></span>
+      </label>
+      <label class="flex items-start gap-2.5 text-sm cursor-pointer">
+        <input type="radio" name="perm-role" value="ask" class="metro-radio mt-0.5" checked />
+        <span><strong class="block font-medium">Ask first</strong><small class="text-xs text-[var(--ink-3)]">Confirm before changes</small></span>
+      </label>
+      <label class="flex items-start gap-2.5 text-sm cursor-pointer">
+        <input type="radio" name="perm-role" value="auto" class="metro-radio mt-0.5" />
+        <span><strong class="block font-medium">Auto approve</strong><small class="text-xs text-[var(--ink-3)]">Run immediately</small></span>
+      </label>
+    </div>
+  </div>
+
+  <button type="submit" class="metro-btn metro-btn-primary w-full">Save settings</button>
+</form>`,
     props: [
       { name: 'placeholder', type: 'string', defaultVal: 'undefined', description: 'Placeholder text.' },
       { name: 'checked', type: 'boolean', defaultVal: 'false', description: 'Controlled Checkbox / Switch state.' },
@@ -429,8 +589,56 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
   { id: '1', eyebrow: 'Morning brief', title: 'Beta shifts to March 9', description: 'Two replies waiting for your OK.', tone: 'accent' },
   { id: '2', eyebrow: 'Schedule', title: '3:00 PM Kiln room', description: 'Afternoon check-in ready.', tone: 'deep' },
 ]} />`,
-    htmlCode: `<div class="metro-tile metro-tile-accent p-6">
-  <div class="text-2xl font-light">Beta shifts to March 9</div>
+    htmlCode: `<!-- Interactive Carousel (powered by metro-vanilla.js) -->
+<div data-metro-carousel class="max-w-xl">
+  <div data-carousel-slide class="metro-tile metro-tile-accent min-h-[200px] p-6">
+    <div class="flex justify-between text-xs uppercase tracking-wider opacity-80 font-semibold">
+      <span>Morning brief</span><span data-carousel-count>1 / 3</span>
+    </div>
+    <div class="my-4">
+      <h3 class="text-2xl font-light">Beta shifts to March 9</h3>
+      <p class="text-sm opacity-85 mt-1">Two replies prepared and paused on Ask first.</p>
+    </div>
+    <div class="flex items-center justify-between">
+      <div class="flex gap-1.5">
+        <button type="button" data-carousel-dot="0" class="h-1.5 w-6 bg-current border-0 cursor-pointer rounded-[1px]"></button>
+        <button type="button" data-carousel-dot="1" class="h-1.5 w-2 bg-current border-0 cursor-pointer rounded-[1px] opacity-35"></button>
+        <button type="button" data-carousel-dot="2" class="h-1.5 w-2 bg-current border-0 cursor-pointer rounded-[1px] opacity-35"></button>
+      </div>
+      <div class="flex gap-1.5">
+        <button type="button" data-carousel-prev class="px-2.5 py-1 text-xs rounded-[2px] bg-black/20 text-white border-0 cursor-pointer">←</button>
+        <button type="button" data-carousel-next class="px-2.5 py-1 text-xs rounded-[2px] bg-black/20 text-white border-0 cursor-pointer">→</button>
+      </div>
+    </div>
+  </div>
+
+  <div data-carousel-slide hidden class="metro-tile metro-tile-deep min-h-[200px] p-6">
+    <div class="flex justify-between text-xs uppercase tracking-wider opacity-80 font-semibold">
+      <span>Calendar</span><span>2 / 3</span>
+    </div>
+    <div class="my-4">
+      <h3 class="text-2xl font-light">3:00 PM · Unload the kiln</h3>
+      <p class="text-sm opacity-85 mt-1">Timeline view across 8 AM, 1 PM, and 6 PM.</p>
+    </div>
+    <div class="flex justify-end gap-1.5">
+      <button type="button" data-carousel-prev class="px-2.5 py-1 text-xs rounded-[2px] bg-black/20 text-white border-0 cursor-pointer">←</button>
+      <button type="button" data-carousel-next class="px-2.5 py-1 text-xs rounded-[2px] bg-black/20 text-white border-0 cursor-pointer">→</button>
+    </div>
+  </div>
+
+  <div data-carousel-slide hidden class="metro-tile metro-tile-hot min-h-[200px] p-6">
+    <div class="flex justify-between text-xs uppercase tracking-wider opacity-80 font-semibold">
+      <span>Approvals</span><span>3 / 3</span>
+    </div>
+    <div class="my-4">
+      <h3 class="text-2xl font-light">2 items waiting for you</h3>
+      <p class="text-sm opacity-85 mt-1">High-contrast banner ensures nothing slips past.</p>
+    </div>
+    <div class="flex justify-end gap-1.5">
+      <button type="button" data-carousel-prev class="px-2.5 py-1 text-xs rounded-[2px] bg-black/20 text-white border-0 cursor-pointer">←</button>
+      <button type="button" data-carousel-next class="px-2.5 py-1 text-xs rounded-[2px] bg-black/20 text-white border-0 cursor-pointer">→</button>
+    </div>
+  </div>
 </div>`,
     props: [
       { name: 'slides', type: 'CarouselSlide[]', defaultVal: '[]', description: 'Array of slide content & tile tones.' },
@@ -462,9 +670,25 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
   <Spinner size="md" label="Syncing inbox..." />
   <Spinner size="lg" />
 </div>`,
-    htmlCode: `<span class="metro-spinner"></span>
-<span class="metro-spinner metro-spinner-sm"></span>
-<span class="metro-spinner metro-spinner-lg"></span>`,
+    htmlCode: `<!-- Ring Spinners & Loading Button -->
+<div class="flex flex-wrap items-center gap-6">
+  <span class="metro-spinner metro-spinner-sm" role="status"></span>
+  <span class="inline-flex items-center gap-2 text-sm text-[var(--ink-2)]">
+    <span class="metro-spinner"></span> Syncing inbox...
+  </span>
+  <span class="metro-spinner metro-spinner-lg" role="status"></span>
+  <button type="button" class="metro-btn metro-btn-secondary !py-1.5 !px-3 !text-xs" disabled>
+    <span class="metro-spinner metro-spinner-sm"></span> Loading...
+  </button>
+</div>
+
+<!-- Windows Metro Sweeping 5-Dot Progress Indicator -->
+<div class="flex flex-col items-center gap-2 pt-4 mt-4 border-t border-[var(--line)]">
+  <span class="text-xs text-[var(--ink-3)] font-medium">Windows Metro 5-Dot Progress</span>
+  <div class="metro-progress-dots" role="status" aria-label="Loading">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>`,
     props: [
       { name: 'size', type: "'sm' | 'md' | 'lg'", defaultVal: "'md'", description: 'Spinner diameter.' },
       { name: 'label', type: 'string', defaultVal: 'undefined', description: 'Optional accessible status text.' },
@@ -507,10 +731,15 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
   activeId={tab}
   onChange={setTab}
 />`,
-    htmlCode: `<div class="metro-tabs" role="tablist">
-  <button class="metro-tab" aria-selected="true">calendar</button>
-  <button class="metro-tab" aria-selected="false">tasks</button>
-</div>`,
+    htmlCode: `<!-- Underlined Metro Tabs with Panels (powered by metro-vanilla.js) -->
+<div class="metro-tabs" role="tablist">
+  <button type="button" class="metro-tab !text-lg" role="tab" aria-selected="true" data-metro-group="demo" data-metro-tab="calendar">calendar</button>
+  <button type="button" class="metro-tab !text-lg" role="tab" aria-selected="false" data-metro-group="demo" data-metro-tab="tasks">tasks <span class="ml-1 text-xs text-[var(--ink-3)]">6</span></button>
+  <button type="button" class="metro-tab !text-lg" role="tab" aria-selected="false" data-metro-group="demo" data-metro-tab="inbox">inbox <span class="ml-1 text-xs text-[var(--ink-3)]">4</span></button>
+</div>
+<div class="metro-card p-4 mt-3 text-sm" data-metro-panel-group="demo" data-metro-panel="calendar">Calendar view active.</div>
+<div class="metro-card p-4 mt-3 text-sm" data-metro-panel-group="demo" data-metro-panel="tasks" hidden>6 tasks scheduled today.</div>
+<div class="metro-card p-4 mt-3 text-sm" data-metro-panel-group="demo" data-metro-panel="inbox" hidden>4 unread emails awaiting triage.</div>`,
     props: [
       { name: 'items', type: 'TabItem[]', defaultVal: '[]', description: 'Tabs with id, label, and optional count.' },
       { name: 'activeId', type: 'string', defaultVal: '—', description: 'Selected tab id.' },
@@ -529,7 +758,24 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
 <ScrollArea maxHeight="220px" className="p-3">
   {/* Long scrollable list */}
 </ScrollArea>`,
-    htmlCode: `<div class="metro-scroll-area metro-scroll max-h-[220px] p-3">...</div>`,
+    htmlCode: `<div class="metro-scroll-area metro-scroll max-w-md divide-y divide-[var(--line)]" style="max-height:210px">
+  <div class="px-4 py-3 hover:bg-[var(--sunken)]/50">
+    <div class="text-sm font-medium">Maya Okafor</div>
+    <div class="text-xs text-[var(--ink-3)]">Hey, can you hear me? · Just now</div>
+  </div>
+  <div class="px-4 py-3 hover:bg-[var(--sunken)]/50">
+    <div class="text-sm font-medium">Jonas Weber</div>
+    <div class="text-xs text-[var(--ink-3)]">Beta timeline review notes · 28 min ago</div>
+  </div>
+  <div class="px-4 py-3 hover:bg-[var(--sunken)]/50">
+    <div class="text-sm font-medium">Nadia at Harbor Print</div>
+    <div class="text-xs text-[var(--ink-3)]">Proof approved for Q1 deck · 1 hr ago</div>
+  </div>
+  <div class="px-4 py-3 hover:bg-[var(--sunken)]/50">
+    <div class="text-sm font-medium">Ash glaze</div>
+    <div class="text-xs text-[var(--ink-3)]">Two parts wood ash, one part clay · 56 min ago</div>
+  </div>
+</div>`,
     props: [
       { name: 'maxHeight', type: 'string', defaultVal: "'220px'", description: 'Maximum height before scrolling.' },
     ],
@@ -564,10 +810,40 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
 <Calendar selectedDay={27} onSelectDay={(d) => console.log(d)} />
 <DateRangePicker onChange={(start, end) => console.log(start, end)} />
 <DateTimePicker onChange={(dt) => console.log(dt)} />`,
-    htmlCode: `<div class="metro-card p-4 max-w-xs">
+    htmlCode: `<!-- 1. Single Calendar with Month & Year Selectors (auto-initialized by metro-vanilla.js) -->
+<div class="metro-card p-4 max-w-xs" data-metro-calendar></div>
+
+<!-- Or Static HTML Markup Structure -->
+<div class="metro-card p-4 max-w-xs space-y-3 mt-4">
+  <div class="flex items-center gap-1.5">
+    <button type="button" class="metro-btn-icon !w-7 !h-7 shrink-0" aria-label="Previous month">‹</button>
+    <select class="metro-select !py-1 !pl-2 !pr-6 !text-xs flex-1" aria-label="Month">
+      <option value="11" selected>December</option>
+      <option value="0">January</option>
+    </select>
+    <select class="metro-select !py-1 !pl-2 !pr-6 !text-xs !w-20 shrink-0" aria-label="Year">
+      <option value="2026" selected>2026</option>
+      <option value="2027">2027</option>
+    </select>
+    <button type="button" class="metro-btn-icon !w-7 !h-7 shrink-0" aria-label="Next month">›</button>
+  </div>
   <div class="grid grid-cols-7 gap-1">
-    <button class="metro-cal-day" data-selected="true">27</button>
-    <button class="metro-cal-day" data-today="true">28</button>
+    <button type="button" class="metro-cal-day" data-selected="true">10</button>
+    <button type="button" class="metro-cal-day" data-in-range="true">11</button>
+    <button type="button" class="metro-cal-day" data-in-range="true">12</button>
+    <button type="button" class="metro-cal-day" data-selected="true">13</button>
+    <button type="button" class="metro-cal-day" data-today="true">28</button>
+  </div>
+  <!-- Date Range Summary -->
+  <div class="pt-2 border-t border-[var(--line)] text-xs text-[var(--ink-2)] flex justify-between">
+    <span>Dec 10, 2026</span><span>→</span><span>Dec 18, 2026</span>
+  </div>
+  <!-- DateTime Controls -->
+  <div class="pt-2 border-t border-[var(--line)] flex items-center gap-2">
+    <span class="text-xs font-semibold w-12">Time</span>
+    <select class="metro-select !py-1 !text-xs flex-1"><option>14</option><option>15</option></select>
+    <span>:</span>
+    <select class="metro-select !py-1 !text-xs flex-1"><option>00</option><option selected>30</option></select>
   </div>
 </div>`,
     props: [
@@ -588,10 +864,28 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
 <Collapsible title="Your data" count={3} defaultOpen>
   <p>Memory, Files, and Notes live locally on your computer.</p>
 </Collapsible>`,
-    htmlCode: `<details class="metro-card p-4">
-  <summary class="font-medium cursor-pointer">Your data (3)</summary>
-  <p class="text-sm mt-2">Memory, Files, and Notes.</p>
-</details>`,
+    htmlCode: `<div class="max-w-md space-y-2.5">
+  <div class="metro-card overflow-hidden">
+    <button type="button" data-metro-collapsible aria-expanded="true"
+      class="w-full flex items-center justify-between px-4 py-3 bg-transparent border-0 text-sm font-medium cursor-pointer">
+      <span>Your data <span class="metro-nav-count ml-1">3</span></span>
+      <span>▾</span>
+    </button>
+    <div class="px-4 pb-4 pt-2 border-t border-[var(--line)] text-sm text-[var(--ink-2)]">
+      Memory, Files, and Notes live locally on your computer.
+    </div>
+  </div>
+  <div class="metro-card overflow-hidden">
+    <button type="button" data-metro-collapsible aria-expanded="false"
+      class="w-full flex items-center justify-between px-4 py-3 bg-transparent border-0 text-sm font-medium cursor-pointer">
+      <span>Capabilities <span class="metro-nav-count ml-1">2</span></span>
+      <span>▾</span>
+    </button>
+    <div hidden class="px-4 pb-4 pt-2 border-t border-[var(--line)] text-sm text-[var(--ink-2)]">
+      Connections, Skills &amp; Plugins.
+    </div>
+  </div>
+</div>`,
     props: [
       { name: 'title', type: 'string', defaultVal: '—', description: 'Header label.' },
       { name: 'defaultOpen', type: 'boolean', defaultVal: 'false', description: 'Initial open state.' },
@@ -629,9 +923,21 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
     { id: '3', label: 'Delete draft', danger: true, onSelect: () => {} },
   ]}
 />`,
-    htmlCode: `<div class="metro-dropdown">
-  <button class="metro-dropdown-item">New chat</button>
-  <button class="metro-dropdown-item metro-dropdown-item-danger">Delete</button>
+    htmlCode: `<div class="relative inline-block" data-dropdown-wrap>
+  <button type="button" data-dropdown-trigger class="metro-btn metro-btn-secondary">
+    Workspace actions <span class="text-xs text-[var(--ink-3)]">▾</span>
+  </button>
+  <div hidden data-dropdown-menu class="metro-dropdown absolute left-0 mt-2" role="menu">
+    <button type="button" class="metro-dropdown-item" onclick="MetroUI.toast('Created new chat.')">
+      <span>New chat</span><span class="font-mono text-[0.68rem] text-[var(--ink-3)]">⌘N</span>
+    </button>
+    <button type="button" class="metro-dropdown-item" onclick="MetroUI.toast('Tile edit mode toggled.')">
+      <span>Edit tiles</span><span class="font-mono text-[0.68rem] text-[var(--ink-3)]">E</span>
+    </button>
+    <button type="button" class="metro-dropdown-item metro-dropdown-item-danger" onclick="MetroUI.toast('Draft deleted.')">
+      <span>Delete draft</span>
+    </button>
+  </div>
 </div>`,
     props: [
       { name: 'triggerLabel', type: 'string', defaultVal: '—', description: 'Label for the toggle button.' },
@@ -659,7 +965,24 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
     reactCode: `import { Slider } from './react';
 
 <Slider label="Backdrop blur" value={14} min={0} max={28} unit="px" onChange={setBlur} />`,
-    htmlCode: `<input type="range" class="metro-slider" min="0" max="28" value="14" />`,
+    htmlCode: `<div class="w-full max-w-sm space-y-5">
+  <div class="space-y-2">
+    <div class="flex justify-between text-xs font-medium">
+      <span>Backdrop blur</span>
+      <span id="blur-val" class="font-mono text-[var(--ink-3)]">14px</span>
+    </div>
+    <input type="range" class="metro-slider" min="0" max="28" value="14"
+      data-slider-target="blur-val" data-slider-unit="px" />
+  </div>
+  <div class="space-y-2">
+    <div class="flex justify-between text-xs font-medium">
+      <span>Glass surface opacity</span>
+      <span id="op-val" class="font-mono text-[var(--ink-3)]">72%</span>
+    </div>
+    <input type="range" class="metro-slider" min="20" max="100" value="72"
+      data-slider-target="op-val" data-slider-unit="%" />
+  </div>
+</div>`,
     props: [
       { name: 'value', type: 'number', defaultVal: '—', description: 'Current numeric value.' },
       { name: 'min / max', type: 'number', defaultVal: '0 / 100', description: 'Allowed numeric bounds.' },
@@ -681,8 +1004,18 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
   <Avatar initials="JW" shape="circle" status="busy" />
   <Avatar initials="NP" size="lg" status="offline" />
 </div>`,
-    htmlCode: `<span class="metro-avatar w-10 h-10 text-sm">MO</span>
-<span class="metro-avatar metro-avatar-circle w-10 h-10 text-sm">JW</span>`,
+    htmlCode: `<div class="flex flex-wrap items-center gap-4">
+  <span class="metro-avatar w-8 h-8 text-xs">MO</span>
+  <span class="metro-avatar w-10 h-10 text-sm">JW</span>
+  <span class="metro-avatar metro-avatar-circle w-10 h-10 text-sm">NP</span>
+  <span class="metro-avatar w-12 h-12 text-base">DC</span>
+  <!-- Avatar Group -->
+  <div class="flex -space-x-2 pl-2">
+    <span class="metro-avatar metro-avatar-circle w-8 h-8 text-xs">MO</span>
+    <span class="metro-avatar metro-avatar-circle w-8 h-8 text-xs">JW</span>
+    <span class="metro-avatar metro-avatar-circle w-8 h-8 text-xs">NP</span>
+  </div>
+</div>`,
     props: [
       { name: 'initials', type: 'string', defaultVal: '—', description: 'Fallback 2-letter initials.' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", defaultVal: "'md'", description: 'Avatar dimensions.' },
@@ -715,10 +1048,25 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
 <Accordion items={[
   { id: '1', question: 'Does it use Inter Variable?', answer: 'Yes, bundled locally.' },
 ]} />`,
-    htmlCode: `<div class="metro-accordion-item">
-  <button class="metro-accordion-trigger" data-metro-accordion aria-expanded="false">
-    <span>Does it use Inter Variable?</span><span data-acc-icon>+</span>
-  </button>
+    htmlCode: `<div class="border-t border-[var(--line)] max-w-lg">
+  <div class="metro-accordion-item">
+    <button type="button" class="metro-accordion-trigger" data-metro-accordion aria-expanded="false">
+      <span>Does it use the same font as Unswitch?</span>
+      <span data-acc-icon>+</span>
+    </button>
+    <div hidden class="pb-5 text-sm text-[var(--ink-2)]">
+      Yes. Inter Variable is bundled locally with full variable weights 100–900.
+    </div>
+  </div>
+  <div class="metro-accordion-item">
+    <button type="button" class="metro-accordion-trigger" data-metro-accordion aria-expanded="false">
+      <span>Can I use these components in Plain HTML?</span>
+      <span data-acc-icon>+</span>
+    </button>
+    <div hidden class="pb-5 text-sm text-[var(--ink-2)]">
+      Yes. Every component maps directly to .metro-* CSS classes.
+    </div>
+  </div>
 </div>`,
     props: [
       { name: 'items', type: 'AccordionItem[]', defaultVal: '[]', description: 'Array of question/answer items.' },
@@ -745,7 +1093,28 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
 
 <Button onClick={() => setMsg('Saved!')}>Show Toast</Button>
 <Toast message={msg} />`,
-    htmlCode: `<div class="metro-toast">Changes saved successfully.</div>`,
+    htmlCode: `<div class="flex flex-wrap gap-2.5">
+  <button type="button" class="metro-btn metro-btn-primary" onclick="MetroUI.toast('Changes saved successfully.')">Show Toast</button>
+  <button type="button" class="metro-btn metro-btn-secondary" data-open-modal="demo-modal">Open Modal</button>
+</div>
+
+<!-- Blurred Backdrop Modal -->
+<div id="demo-modal" hidden class="metro-modal-backdrop" role="dialog" aria-modal="true">
+  <div class="metro-modal p-5 space-y-4">
+    <div class="flex items-start justify-between">
+      <div>
+        <h3 class="text-base font-semibold">Connections</h3>
+        <p class="text-xs text-[var(--ink-3)]">Blurred backdrop modal</p>
+      </div>
+      <button type="button" class="metro-btn-icon !w-7 !h-7" data-close-modal>×</button>
+    </div>
+    <p class="text-sm text-[var(--ink-2)]">Press <kbd class="metro-kbd">Esc</kbd> or click outside to close.</p>
+    <div class="flex justify-end gap-2">
+      <button type="button" class="metro-btn metro-btn-secondary !py-1.5 !px-3 !text-xs" data-close-modal>Cancel</button>
+      <button type="button" class="metro-btn metro-btn-primary !py-1.5 !px-3 !text-xs" data-close-modal onclick="MetroUI.toast('Saved.')">Save</button>
+    </div>
+  </div>
+</div>`,
     props: [
       { name: 'message', type: 'string | null', defaultVal: 'null', description: 'Notification text.' },
     ],
@@ -765,8 +1134,14 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
   <Badge variant="ok">Approved</Badge>
   <Kbd>⌘ K</Kbd>
 </div>`,
-    htmlCode: `<span class="metro-badge metro-badge-hot">Needs your OK</span>
-<kbd class="metro-kbd">⌘ K</kbd>`,
+    htmlCode: `<div class="flex flex-wrap items-center gap-2">
+  <span class="metro-badge metro-badge-hot">Needs your OK</span>
+  <span class="metro-badge metro-badge-ok">Approved</span>
+  <span class="metro-badge metro-badge-accent">Ask first</span>
+  <span class="metro-badge metro-badge-warn">Draft</span>
+  <span class="metro-badge metro-badge-bad">Blocked</span>
+  <kbd class="metro-kbd">⌘ K</kbd>
+</div>`,
     props: [
       { name: 'variant', type: "'hot' | 'accent' | 'ok' | 'warn' | 'bad' | 'neutral'", defaultVal: "'neutral'", description: 'Semantic badge tone.' },
     ],
@@ -792,9 +1167,39 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
     reactCode: `import { WindowsStartScreenBlock } from './templates/MetroBlocks';
 
 <WindowsStartScreenBlock onToast={(msg) => console.log(msg)} />`,
-    htmlCode: `<div class="grid sm:grid-cols-4 gap-3">
-  <div class="metro-tile metro-tile-accent metro-animate-tile p-5">Morning brief</div>
-  <div class="metro-tile metro-tile-deep metro-animate-tile p-5">3:00 PM Calendar</div>
+    htmlCode: `<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 auto-rows-[118px]">
+  <div class="metro-tile metro-tile-accent col-span-2 row-span-2 p-5 metro-animate-tile">
+    <span class="text-xs text-white/85">Morning brief</span>
+    <div class="text-2xl font-light">Beta shifts to March 9</div>
+    <span class="text-xs font-semibold">▶ 2:14</span>
+  </div>
+  <div class="metro-tile metro-tile-deep col-span-2 row-span-1 p-4 metro-animate-tile metro-tile-peek">
+    <div class="metro-tile-peek-inner h-full flex flex-col justify-between">
+      <div class="h-full shrink-0 flex flex-col justify-between">
+        <span class="text-3xl font-light">4</span>
+        <span class="text-xs text-white/85">Mail · Hover to peek</span>
+      </div>
+      <div class="h-full shrink-0 flex flex-col justify-center text-xs">
+        <div class="font-semibold">Maya Okafor</div>
+        <div class="text-white/75 truncate">Re: Beta launch checklist ready...</div>
+      </div>
+    </div>
+  </div>
+  <div class="metro-tile metro-tile-glass col-span-1 row-span-1 p-4 metro-animate-tile">
+    <span class="text-2xl font-light">29°</span>
+    <span class="text-xs text-[var(--ink-2)]">Jakarta</span>
+  </div>
+  <div class="metro-tile metro-tile-surface col-span-1 row-span-1 p-4 metro-animate-tile">
+    <span class="text-2xl font-light">6</span>
+    <span class="text-xs text-[var(--ink-2)]">Tasks today</span>
+  </div>
+  <div class="metro-tile metro-tile-hot col-span-2 row-span-1 !flex-row items-center justify-between p-4 metro-animate-tile">
+    <div>
+      <div class="text-[0.7rem] uppercase tracking-wider text-white/80 font-semibold">Waiting for you</div>
+      <div class="text-base font-semibold">2 draft approvals</div>
+    </div>
+    <span>→</span>
+  </div>
 </div>`,
     renderPreview: (onToast) => (
       <div className="w-full text-left">
@@ -812,9 +1217,25 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
     reactCode: `import { AnalyticsDashboardBlock } from './templates/MetroBlocks';
 
 <AnalyticsDashboardBlock onToast={(msg) => console.log(msg)} />`,
-    htmlCode: `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-  <div class="metro-tile metro-tile-accent p-4">Revenue · $48.2K</div>
-  <div class="metro-tile metro-tile-deep p-4">Users · 12,480</div>
+    htmlCode: `<div class="metro-card p-6 space-y-5 bg-[var(--bg)]">
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <div class="metro-tile metro-tile-accent p-4 min-h-[116px]">
+      <div class="flex justify-between"><span class="text-xs opacity-80">Revenue</span><span class="metro-badge metro-badge-ok">+18%</span></div>
+      <div class="text-3xl font-light">$48.2K</div>
+    </div>
+    <div class="metro-tile metro-tile-deep p-4 min-h-[116px]">
+      <div class="flex justify-between"><span class="text-xs opacity-80">Active Users</span><span class="metro-badge metro-badge-ok">+9.4%</span></div>
+      <div class="text-3xl font-light">12,480</div>
+    </div>
+    <div class="metro-tile metro-tile-surface p-4 min-h-[116px]">
+      <div class="flex justify-between"><span class="text-xs opacity-80">Conversion</span><span class="metro-badge metro-badge-accent">+0.8%</span></div>
+      <div class="text-3xl font-light">4.62%</div>
+    </div>
+    <div class="metro-tile metro-tile-glass p-4 min-h-[116px]">
+      <div class="flex justify-between"><span class="text-xs opacity-80">Avg. Latency</span><span class="metro-badge metro-badge-neutral">Optimal</span></div>
+      <div class="text-3xl font-light">42ms</div>
+    </div>
+  </div>
 </div>`,
     renderPreview: (onToast) => (
       <div className="w-full text-left">
@@ -832,9 +1253,26 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
     reactCode: `import { SettingsPanelBlock } from './templates/MetroBlocks';
 
 <SettingsPanelBlock onToast={(msg) => console.log(msg)} />`,
-    htmlCode: `<div class="metro-card p-6 space-y-4">
-  <input type="range" class="metro-slider" min="0" max="32" value="18" />
-  <button class="metro-btn metro-btn-primary">Save changes</button>
+    htmlCode: `<div class="metro-card overflow-hidden grid md:grid-cols-12 min-h-[360px]">
+  <aside class="md:col-span-4 border-r border-[var(--line)] bg-[var(--surface)] p-4 space-y-1">
+    <div class="metro-eyebrow px-2.5 mb-2">Control Center</div>
+    <button type="button" class="metro-nav-row" data-active="true"><span>Display &amp; Glass</span></button>
+    <button type="button" class="metro-nav-row"><span>Privacy &amp; Approvals</span></button>
+  </aside>
+  <div class="md:col-span-8 p-6 bg-[var(--bg)] space-y-5">
+    <div class="space-y-2">
+      <div class="flex justify-between text-xs font-medium"><span>Backdrop blur</span><span id="cfg-blur" class="font-mono">18px</span></div>
+      <input type="range" class="metro-slider" min="0" max="32" value="18" data-slider-target="cfg-blur" data-slider-unit="px" />
+    </div>
+    <div class="space-y-2">
+      <div class="flex justify-between text-xs font-medium"><span>Glass surface opacity</span><span id="cfg-op" class="font-mono">60%</span></div>
+      <input type="range" class="metro-slider" min="20" max="100" value="60" data-slider-target="cfg-op" data-slider-unit="%" />
+    </div>
+    <div class="flex justify-end gap-2 pt-3 border-t border-[var(--line)]">
+      <button type="button" class="metro-btn metro-btn-secondary !py-1.5 !px-3 !text-xs">Reset</button>
+      <button type="button" class="metro-btn metro-btn-primary !py-1.5 !px-3 !text-xs" onclick="MetroUI.toast('Settings saved!')">Save changes</button>
+    </div>
+  </div>
 </div>`,
     renderPreview: (onToast) => (
       <div className="w-full text-left">
@@ -852,8 +1290,35 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
     reactCode: `import { CatchupDemo } from './templates/CatchupDemo';
 
 <CatchupDemo onToast={(msg) => console.log(msg)} />`,
-    htmlCode: `<!-- Link metro-ui.css + metro-vanilla.js from html/starter.html -->
-<a href="/html/starter.html" class="metro-btn metro-btn-primary">Open Plain HTML Starter</a>`,
+    htmlCode: `<div class="metro-card overflow-hidden">
+  <div class="bg-[#10213c] text-[#d8e3f5] text-xs font-medium text-center py-1.5">
+    Fictional data · Simulated actions
+  </div>
+  <div class="p-5 bg-[var(--bg)] space-y-4">
+    <div class="flex justify-end">
+      <div class="bg-[var(--accent)] text-white text-sm font-medium px-4 py-2.5 rounded-[var(--r-page)] max-w-md">
+        Find important emails and prepare replies for my approval.
+      </div>
+    </div>
+    <div class="metro-approval-card p-5" data-status="pending">
+      <div class="flex items-start justify-between gap-2 mb-3">
+        <div>
+          <h4 class="font-semibold">Send email</h4>
+          <p class="text-xs text-[var(--ink-3)]">From you@example.com · Ask first</p>
+        </div>
+        <span class="metro-badge metro-badge-hot" data-approval-badge>Needs your OK</span>
+      </div>
+      <div class="rounded-[var(--r-page)] bg-[var(--sunken)] border border-[var(--line)] p-3 text-sm mb-4">
+        Confirming we moved the beta launch target to March 9.
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="metro-btn metro-btn-primary !py-1.5 !px-3 !text-xs" data-approval-action="approve">Send</button>
+        <button type="button" class="metro-btn metro-btn-secondary !py-1.5 !px-3 !text-xs" data-approval-action="hold">Ask for changes</button>
+        <button type="button" class="metro-btn metro-btn-ghost !py-1.5 !px-3 !text-xs" data-approval-action="reject">Don't send</button>
+      </div>
+    </div>
+  </div>
+</div>`,
     renderPreview: (onToast) => (
       <div className="w-full text-left">
         <CatchupDemo onToast={onToast} />
