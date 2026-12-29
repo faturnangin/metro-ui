@@ -21,7 +21,7 @@ export { Input, Select, SearchButton } from './Input';
 export { Accordion } from './Accordion';
 export type { AccordionItem } from './Accordion';
 
-export { Modal, Toast } from './Modal';
+export { Modal, Popover, Toast } from './Modal';
 export { Navbar } from './Navbar';
 export type { NavLink } from './Navbar';
 

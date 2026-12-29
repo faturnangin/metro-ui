@@ -25,7 +25,7 @@
     { "name": "win8-tilt-tile", "title": "Win8 Tilt Tile", "type": "ui", "files": ["src/react/Win8TiltTile.tsx"] },
     { "name": "metro-loader", "title": "Metro Loader", "type": "ui", "files": ["src/react/MetroLoader.tsx"] },
     { "name": "metro-section", "title": "Scroll Reveal Section", "type": "ui", "files": ["src/react/MetroSection.tsx"] },
-    { "name": "modal", "title": "Modal", "type": "ui", "files": ["src/react/Modal.tsx"] },
+    { "name": "modal", "title": "Modal & Popover", "type": "ui", "files": ["src/react/Modal.tsx"] },
     { "name": "workflow-pipeline", "title": "AI Workflow Pipeline", "type": "block", "files": ["src/templates/WorkflowPipeline.tsx"] },
     { "name": "start-screen", "title": "Windows 8 Start Screen", "type": "block", "files": ["src/templates/MetroBlocks.tsx"] },
     { "name": "analytics-dashboard", "title": "Analytics Dashboard", "type": "block", "files": ["src/templates/MetroBlocks.tsx"] },

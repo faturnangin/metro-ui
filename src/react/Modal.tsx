@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { IconX, IconCheck } from './Icons';
 
 export const Modal: React.FC<{
@@ -38,6 +38,64 @@ export const Modal: React.FC<{
         </div>
         <div className="p-5 overflow-y-auto metro-scroll flex-1">{children}</div>
       </div>
+    </div>
+  );
+};
+
+export const Popover: React.FC<{
+  trigger: React.ReactNode;
+  title?: string;
+  align?: 'left' | 'right';
+  children: React.ReactNode;
+  className?: string;
+}> = ({ trigger, title, align = 'left', children, className = '' }) => {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDoc = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onDoc);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDoc);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  return (
+    <div className={`relative inline-block ${className}`} ref={ref}>
+      <div onClick={() => setOpen((o) => !o)} className="inline-flex">
+        {trigger}
+      </div>
+      {open && (
+        <div
+          className={`metro-float absolute ${align === 'right' ? 'right-0' : 'left-0'} mt-2 w-72 p-4 z-70 space-y-2.5`}
+          role="dialog"
+        >
+          {title && (
+            <div className="flex items-center justify-between border-b border-[var(--line)] pb-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-3)]">
+                {title}
+              </span>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="metro-btn-icon !w-6 !h-6"
+                aria-label="Close popover"
+              >
+                <IconX size={14} />
+              </button>
+            </div>
+          )}
+          {children}
+        </div>
+      )}
     </div>
   );
 };

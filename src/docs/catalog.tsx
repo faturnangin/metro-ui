@@ -32,6 +32,7 @@ import {
   Input,
   Kbd,
   Modal,
+  Popover,
   RadioGroup,
   ScrollArea,
   SearchButton,
@@ -361,6 +362,94 @@ const TablePreview: React.FC = () => {
           ]}
         />
       </div>
+    </div>
+  );
+};
+
+const ModalPopoverPreview: React.FC<{ onToast: (msg: string) => void }> = ({ onToast }) => {
+  const [infoOpen, setInfoOpen] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      <Button variant="primary" onClick={() => setInfoOpen(true)}>
+        Open Modal
+      </Button>
+      <Button variant="danger" onClick={() => setConfirmOpen(true)}>
+        Confirm Dialog
+      </Button>
+
+      <Popover
+        title="Quick Filter"
+        align="left"
+        trigger={<Button variant="secondary">Open Popover ▾</Button>}
+      >
+        <div className="space-y-2.5 text-left">
+          <div className="space-y-1">
+            <label className="text-xs font-semibold text-[var(--ink)]">Workspace name</label>
+            <Input placeholder="e.g. Retail ERP" className="!py-1.5 !text-xs" />
+          </div>
+          <Button
+            variant="primary"
+            size="sm"
+            className="w-full"
+            onClick={() => onToast('Popover filter applied.')}
+          >
+            Apply filter
+          </Button>
+        </div>
+      </Popover>
+
+      <Modal
+        open={infoOpen}
+        onClose={() => setInfoOpen(false)}
+        title="Project Settings"
+        subtitle="Scrollable modal with blurred backdrop"
+      >
+        <div className="space-y-4 text-sm text-[var(--ink-2)]">
+          <p>
+            Modals automatically constrain height to <code className="font-mono text-xs">88vh</code>,
+            keep the header and close button pinned, and scroll smoothly inside.
+          </p>
+          <div className="flex justify-end gap-2 pt-3 border-t border-[var(--line)]">
+            <Button variant="secondary" size="sm" onClick={() => setInfoOpen(false)}>Cancel</Button>
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => {
+                setInfoOpen(false);
+                onToast('Settings saved.');
+              }}
+            >
+              Save changes
+            </Button>
+          </div>
+        </div>
+      </Modal>
+
+      <Modal
+        open={confirmOpen}
+        onClose={() => setConfirmOpen(false)}
+        title="Delete record?"
+        subtitle="This action cannot be undone."
+      >
+        <div className="space-y-4 text-sm text-[var(--ink-2)]">
+          <p>Are you sure you want to permanently remove this draft from your workspace?</p>
+          <div className="flex justify-end gap-2 pt-3 border-t border-[var(--line)]">
+            <Button variant="secondary" size="sm" onClick={() => setConfirmOpen(false)}>Keep it</Button>
+            <Button
+              variant="danger"
+              size="sm"
+              onClick={() => {
+                setConfirmOpen(false);
+                onToast('Draft deleted (simulated).');
+              }}
+            >
+              Delete
+            </Button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };
@@ -1229,6 +1318,86 @@ import { Send, Download, Plus, Trash2, Loader2, RefreshCw, ArrowRight, Mail } fr
         <Kbd>⌘ K</Kbd>
       </div>
     ),
+  },
+  {
+    id: 'modal-popover',
+    title: 'Modal & Popover',
+    category: 'Components',
+    description: 'Scroll-safe blurred-backdrop Modal dialog, confirmation dialog, and frosted glass Popover with outside-click & Esc dismissal.',
+    cli: 'node scripts/add.mjs modal',
+    cssClasses: ['.metro-modal-backdrop', '.metro-modal', '.metro-float'],
+    reactCode: `import { Modal, Popover, Button, Input } from './react';
+
+<Button onClick={() => setOpen(true)}>Open Modal</Button>
+<Popover title="Quick Filter" trigger={<Button variant="secondary">Open Popover</Button>}>
+  <Input placeholder="Search..." />
+</Popover>
+
+<Modal open={open} onClose={() => setOpen(false)} title="Project Settings">
+  <p>Scrollable content with blurred backdrop.</p>
+</Modal>`,
+    htmlCode: `<!-- Triggers -->
+<div class="flex flex-wrap items-center gap-3">
+  <button type="button" class="metro-btn metro-btn-primary" data-open-modal="settings-modal">Open Modal</button>
+  <button type="button" class="metro-btn metro-btn-danger" data-open-modal="confirm-modal">Confirm Dialog</button>
+
+  <!-- Frosted Glass Popover (handled by metro-vanilla.js) -->
+  <div class="relative inline-block" data-dropdown-wrap>
+    <button type="button" class="metro-btn metro-btn-secondary" data-dropdown-trigger>Open Popover ▾</button>
+    <div hidden data-dropdown-menu class="metro-float absolute left-0 mt-2 w-72 p-4 z-70 space-y-2.5">
+      <div class="text-xs font-semibold uppercase tracking-wider text-[var(--ink-3)] border-b border-[var(--line)] pb-2">Quick Filter</div>
+      <input type="text" class="metro-input !py-1.5 !text-xs" placeholder="e.g. Retail ERP" />
+      <button type="button" class="metro-btn metro-btn-primary !py-1.5 !px-3 !text-xs w-full" onclick="MetroUI.toast('Popover filter applied.')">Apply filter</button>
+    </div>
+  </div>
+</div>
+
+<!-- Scroll-Safe Blurred Modal -->
+<div id="settings-modal" hidden class="metro-modal-backdrop" role="dialog" aria-modal="true">
+  <div class="metro-modal max-h-[88vh] flex flex-col">
+    <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-[var(--line)] shrink-0">
+      <div>
+        <h3 class="text-base font-semibold">Project Settings</h3>
+        <p class="text-xs text-[var(--ink-3)] mt-0.5">Scrollable modal with blurred backdrop</p>
+      </div>
+      <button type="button" class="metro-btn-icon !w-7 !h-7" data-close-modal>×</button>
+    </div>
+    <div class="p-5 overflow-y-auto metro-scroll flex-1 space-y-4 text-sm text-[var(--ink-2)]">
+      <p>Modals keep the header and close button pinned while content scrolls smoothly.</p>
+      <div class="flex justify-end gap-2 pt-3 border-t border-[var(--line)]">
+        <button type="button" class="metro-btn metro-btn-secondary !py-1.5 !px-3 !text-xs" data-close-modal>Cancel</button>
+        <button type="button" class="metro-btn metro-btn-primary !py-1.5 !px-3 !text-xs" data-close-modal onclick="MetroUI.toast('Settings saved.')">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div id="confirm-modal" hidden class="metro-modal-backdrop" role="dialog" aria-modal="true">
+  <div class="metro-modal max-h-[88vh] flex flex-col">
+    <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-[var(--line)] shrink-0">
+      <div>
+        <h3 class="text-base font-semibold">Delete record?</h3>
+        <p class="text-xs text-[var(--ink-3)] mt-0.5">This action cannot be undone.</p>
+      </div>
+      <button type="button" class="metro-btn-icon !w-7 !h-7" data-close-modal>×</button>
+    </div>
+    <div class="p-5 space-y-4 text-sm text-[var(--ink-2)]">
+      <p>Are you sure you want to permanently remove this draft from your workspace?</p>
+      <div class="flex justify-end gap-2 pt-3 border-t border-[var(--line)]">
+        <button type="button" class="metro-btn metro-btn-secondary !py-1.5 !px-3 !text-xs" data-close-modal>Keep it</button>
+        <button type="button" class="metro-btn metro-btn-danger !py-1.5 !px-3 !text-xs" data-close-modal onclick="MetroUI.toast('Draft deleted.')">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>`,
+    props: [
+      { name: 'open', type: 'boolean', defaultVal: 'false', description: 'Controls modal visibility.' },
+      { name: 'onClose', type: '() => void', defaultVal: '—', description: 'Called on backdrop click, close button, or Esc.' },
+      { name: 'align', type: "'left' | 'right'", defaultVal: "'left'", description: 'Horizontal alignment for Popover.' },
+      { name: 'title', type: 'string', defaultVal: 'undefined', description: 'Optional Popover or Modal header title.' },
+    ],
+    renderPreview: (onToast) => <ModalPopoverPreview onToast={onToast} />,
   },
   {
     id: 'table',
