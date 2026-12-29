@@ -21,8 +21,8 @@ export const Modal: React.FC<{
 
   return (
     <div className="metro-modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="metro-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-[var(--line)]">
+      <div className="metro-modal max-h-[88vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-[var(--line)] shrink-0">
           <div>
             <h3 className="text-base font-semibold text-[var(--ink)]">{title}</h3>
             {subtitle && <p className="text-xs text-[var(--ink-3)] mt-0.5">{subtitle}</p>}
@@ -36,7 +36,7 @@ export const Modal: React.FC<{
             <IconX size={18} />
           </button>
         </div>
-        <div className="p-5">{children}</div>
+        <div className="p-5 overflow-y-auto metro-scroll flex-1">{children}</div>
       </div>
     </div>
   );

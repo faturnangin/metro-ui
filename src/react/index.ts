@@ -28,6 +28,10 @@ export type { NavLink } from './Navbar';
 export { DataTable } from './Table';
 export type { TableColumn, DataTableProps } from './Table';
 
+export { Win8TiltTile } from './Win8TiltTile';
+export { MetroLoader } from './MetroLoader';
+export { MetroSection } from './MetroSection';
+
 export {
   Spinner,
   Slider,

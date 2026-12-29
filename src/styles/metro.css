@@ -1105,3 +1105,124 @@
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   Portfolio-Synced Components: 3D Flip Tile, Marquee, Scroll Reveal, SVG Flow
+   ========================================================================== */
+
+/* Windows 8 Start Menu 3D Live Tile Flip (rotateX) */
+@keyframes metro-win8-flip-x {
+  0%, 38% { transform: rotateX(0deg); }
+  46%, 84% { transform: rotateX(180deg); }
+  92%, 100% { transform: rotateX(360deg); }
+}
+
+.metro-flip {
+  position: relative;
+  perspective: 1100px;
+  transition: transform 220ms var(--metro-ease);
+}
+.metro-flip:hover {
+  transform: translateY(-2px);
+}
+.metro-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  will-change: transform;
+  transition: transform 620ms var(--metro-ease);
+}
+.metro-flip-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--r-tile);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.metro-flip-face.metro-tile,
+.metro-flip-face.metro-tile:hover,
+.metro-flip-face.metro-tile:active {
+  transition: none;
+  transform: rotateX(0deg);
+}
+.metro-flip-face.metro-tile.metro-flip-back,
+.metro-flip-face.metro-tile.metro-flip-back:hover,
+.metro-flip-face.metro-tile.metro-flip-back:active {
+  transform: rotateX(180deg);
+}
+.metro-flip-back {
+  transform: rotateX(180deg);
+}
+.metro-flip-auto .metro-flip-inner {
+  animation: metro-win8-flip-x 9s var(--metro-ease) infinite;
+}
+.metro-flip-delay-1 .metro-flip-inner { animation-delay: 0.4s; animation-duration: 9.2s; }
+.metro-flip-delay-2 .metro-flip-inner { animation-delay: 2.1s; animation-duration: 8.6s; }
+.metro-flip-delay-3 .metro-flip-inner { animation-delay: 3.6s; animation-duration: 7.8s; }
+.metro-flip-delay-4 .metro-flip-inner { animation-delay: 5.0s; animation-duration: 8.2s; }
+.metro-flip:hover .metro-flip-inner {
+  animation: none !important;
+  transform: rotateX(180deg) !important;
+}
+
+/* Smooth Infinite Metro Marquee (Pause on hover) */
+@keyframes metro-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.metro-marquee {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.metro-marquee-track {
+  display: flex;
+  gap: 0.875rem;
+  width: max-content;
+  animation: metro-marquee-scroll 30s linear infinite;
+}
+.metro-marquee:hover .metro-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Animated dashed line for SVG architecture motion graphics */
+@keyframes metro-dash-flow {
+  to { stroke-dashoffset: -36; }
+}
+.metro-flow-dash {
+  animation: metro-dash-flow 1.4s linear infinite;
+}
+
+/* Metro Scroll-Reveal Section Transition */
+.metro-reveal {
+  opacity: 0;
+  transform: perspective(900px) translateY(24px) scale(0.985);
+  transition: opacity 520ms var(--metro-ease), transform 600ms var(--metro-ease);
+}
+.metro-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: perspective(900px) translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metro-marquee-track,
+  .metro-flip-auto .metro-flip-inner,
+  .metro-flow-dash {
+    animation: none !important;
+  }
+  .metro-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

@@ -305,6 +305,57 @@
     renderTime();
   }
 
+  function initWin8Tilt(el) {
+    let glare = el.querySelector('[data-tilt-glare]');
+    if (!glare) {
+      glare = document.createElement('div');
+      glare.dataset.tiltGlare = 'true';
+      glare.style.cssText = 'pointer-events:none;position:absolute;inset:0;border-radius:var(--r-tile);opacity:0;transition:opacity 200ms;';
+      el.appendChild(glare);
+    }
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      const rx = (0.5 - py) * 7;
+      const ry = (px - 0.5) * 7;
+      el.style.transition = 'transform 90ms ease-out';
+      el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+      glare.style.opacity = '1';
+      glare.style.background = `radial-gradient(320px circle at ${px * 100}% ${py * 100}%, rgba(255,255,255,0.16), transparent 60%)`;
+    });
+    el.addEventListener('pointerdown', (e) => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      el.style.transition = 'transform 70ms ease-out';
+      el.style.transform = `perspective(900px) rotateX(${((0.5 - py) * 11).toFixed(2)}deg) rotateY(${((px - 0.5) * 11).toFixed(2)}deg) scale(0.968)`;
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.transition = 'transform 340ms cubic-bezier(0.1, 0.9, 0.2, 1)';
+      el.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)';
+      glare.style.opacity = '0';
+    });
+  }
+
+  function initScrollReveal() {
+    const els = document.querySelectorAll('[data-metro-reveal]');
+    if (!els.length || !('IntersectionObserver' in window)) {
+      els.forEach((el) => el.setAttribute('data-visible', 'true'));
+      return;
+    }
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute('data-visible', 'true');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach((el) => obs.observe(el));
+  }
+
   function initTablePagination(wrap) {
     const tbody = wrap.querySelector('tbody');
     if (!tbody) return;
@@ -415,6 +466,8 @@
     document.querySelectorAll('[data-metro-datetime]').forEach(initDateTimePicker);
     document.querySelectorAll('[data-searchable-select]').forEach(initSearchableSelect);
     document.querySelectorAll('[data-metro-table]').forEach(initTablePagination);
+    document.querySelectorAll('[data-win8-tilt]').forEach(initWin8Tilt);
+    initScrollReveal();
     document.querySelectorAll('[data-metro-carousel]').forEach(initCarousel);
 
     // Slider live readouts

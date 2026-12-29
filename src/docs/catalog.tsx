@@ -44,8 +44,10 @@ import {
   Textarea,
   Tile,
   Waveform,
+  Win8TiltTile,
 } from '../react';
 import { CatchupDemo } from '../templates/CatchupDemo';
+import { WorkflowPipeline } from '../templates/WorkflowPipeline';
 import {
   AnalyticsDashboardBlock,
   SettingsPanelBlock,
@@ -1305,7 +1307,226 @@ const rows = [
     ],
     renderPreview: () => <TablePreview />,
   },
+  {
+    id: 'win8-tilt-tile',
+    title: 'Win8 Tilt Tile',
+    category: 'Components',
+    description: 'Pointer-reactive Windows 8 Start Menu 3D tilt tile with radial cursor glare sheen and corner-aware deep press.',
+    cli: 'node scripts/add.mjs win8-tilt-tile',
+    cssClasses: ['.metro-tile'],
+    reactCode: `import { Win8TiltTile } from './react';
+
+<div className="grid sm:grid-cols-2 gap-4 w-full max-w-2xl">
+  <Win8TiltTile variant="accent" className="min-h-[160px] p-5">
+    <span className="text-xs uppercase tracking-wider text-white/80">Marketplace</span>
+    <h3 className="text-2xl font-light">Multi-Vendor Web</h3>
+    <span className="text-xs font-semibold">Hover &amp; press any corner →</span>
+  </Win8TiltTile>
+  <Win8TiltTile variant="deep" className="min-h-[160px] p-5">
+    <span className="text-xs uppercase tracking-wider text-white/75">ERP</span>
+    <h3 className="text-2xl font-light">Finance &amp; Ledger</h3>
+    <span className="text-xs font-semibold">3D corner tilt active →</span>
+  </Win8TiltTile>
+</div>`,
+    htmlCode: `<!-- Pointer-reactive 3D Tilt Tiles (auto-initialized by metro-vanilla.js) -->
+<div class="grid sm:grid-cols-2 gap-4 max-w-2xl">
+  <div class="metro-tile metro-tile-accent min-h-[160px] p-5 cursor-pointer" data-win8-tilt>
+    <span class="text-xs uppercase tracking-wider text-white/80">Marketplace</span>
+    <h3 class="text-2xl font-light">Multi-Vendor Web</h3>
+    <span class="text-xs font-semibold">Hover &amp; press any corner →</span>
+  </div>
+  <div class="metro-tile metro-tile-deep min-h-[160px] p-5 cursor-pointer" data-win8-tilt>
+    <span class="text-xs uppercase tracking-wider text-white/75">ERP</span>
+    <h3 class="text-2xl font-light">Finance &amp; Ledger</h3>
+    <span class="text-xs font-semibold">3D corner tilt active →</span>
+  </div>
+</div>`,
+    props: [
+      { name: 'variant', type: "'accent' | 'deep' | 'hot' | 'surface' | 'glass'", defaultVal: "'accent'", description: 'Tile fill variant.' },
+      { name: 'onClick', type: '() => void', defaultVal: 'undefined', description: 'Triggered on click or Enter/Space.' },
+    ],
+    renderPreview: (onToast) => (
+      <div className="grid sm:grid-cols-2 gap-4 w-full max-w-2xl text-left">
+        <Win8TiltTile variant="accent" className="min-h-[160px] p-5" onClick={() => onToast('Opened Marketplace tile.')}>
+          <span className="text-xs uppercase tracking-wider text-white/80 font-semibold">Marketplace</span>
+          <h3 className="text-2xl font-light tracking-tight">Multi-Vendor Web</h3>
+          <span className="text-xs font-semibold">Hover &amp; press any corner →</span>
+        </Win8TiltTile>
+        <Win8TiltTile variant="deep" className="min-h-[160px] p-5" onClick={() => onToast('Opened ERP tile.')}>
+          <span className="text-xs uppercase tracking-wider text-white/75 font-semibold">ERP</span>
+          <h3 className="text-2xl font-light tracking-tight">Finance &amp; Ledger</h3>
+          <span className="text-xs font-semibold">3D corner tilt active →</span>
+        </Win8TiltTile>
+      </div>
+    ),
+  },
+  {
+    id: 'flip-tile',
+    title: 'Flip Tile (3D)',
+    category: 'Components',
+    description: 'Zero-flicker Windows 8 Start Menu 3D rotateX dual-face flipping tile with staggered auto-flip delays and instant hover flip.',
+    cli: 'node scripts/add.mjs tile',
+    cssClasses: ['.metro-flip', '.metro-flip-inner', '.metro-flip-face', '.metro-flip-back', '.metro-flip-auto'],
+    reactCode: `<div className="w-64 h-40 metro-flip metro-flip-auto metro-flip-delay-1">
+  <div className="metro-flip-inner">
+    <div className="metro-flip-face metro-tile metro-tile-accent !p-5">
+      <span className="text-xs text-white/80">Track Record</span>
+      <span className="text-4xl font-extralight">3+ yrs</span>
+    </div>
+    <div className="metro-flip-face metro-flip-back metro-tile metro-tile-accent !p-5">
+      <span className="text-xs text-white/80">Core Domains</span>
+      <span className="text-sm font-medium">Marketplace · ERP · AI-Native</span>
+    </div>
+  </div>
+</div>`,
+    htmlCode: `<div class="grid sm:grid-cols-2 gap-4 w-full max-w-lg">
+  <div class="h-40 metro-flip metro-flip-auto metro-flip-delay-1">
+    <div class="metro-flip-inner">
+      <div class="metro-flip-face metro-tile metro-tile-accent !p-5">
+        <span class="text-xs text-white/80">Track Record</span>
+        <span class="text-4xl font-extralight">3+ yrs</span>
+      </div>
+      <div class="metro-flip-face metro-flip-back metro-tile metro-tile-accent !p-5">
+        <span class="text-xs uppercase tracking-wider text-white/80 font-semibold">Core Domains</span>
+        <span class="text-sm font-medium">Marketplace · ERP · AI-Native</span>
+      </div>
+    </div>
+  </div>
+  <div class="h-40 metro-flip metro-flip-auto metro-flip-delay-2">
+    <div class="metro-flip-inner">
+      <div class="metro-flip-face metro-tile metro-tile-deep !p-5">
+        <span class="text-lg font-medium">Retail &amp; Finance</span>
+        <span class="text-xs text-white/80">ERP &amp; double-entry ledger</span>
+      </div>
+      <div class="metro-flip-face metro-flip-back metro-tile metro-tile-deep !p-5">
+        <span class="text-xs uppercase tracking-wider text-white/65 font-semibold">Impact</span>
+        <span class="text-xs text-white/90">Zero overselling · Audit-ready</span>
+      </div>
+    </div>
+  </div>
+</div>`,
+    renderPreview: () => (
+      <div className="grid sm:grid-cols-2 gap-4 w-full max-w-lg text-left">
+        <div className="h-40 metro-flip metro-flip-auto metro-flip-delay-1">
+          <div className="metro-flip-inner">
+            <div className="metro-flip-face metro-tile metro-tile-accent !p-5">
+              <span className="text-xs text-white/80">Track Record</span>
+              <span className="text-4xl font-extralight">3+ yrs</span>
+            </div>
+            <div className="metro-flip-face metro-flip-back metro-tile metro-tile-accent !p-5">
+              <span className="text-xs uppercase tracking-wider text-white/80 font-semibold">Core Domains</span>
+              <span className="text-sm font-medium">Marketplace · ERP · AI-Native</span>
+            </div>
+          </div>
+        </div>
+        <div className="h-40 metro-flip metro-flip-auto metro-flip-delay-2">
+          <div className="metro-flip-inner">
+            <div className="metro-flip-face metro-tile metro-tile-deep !p-5">
+              <span className="text-lg font-medium">Retail &amp; Finance</span>
+              <span className="text-xs text-white/80">ERP &amp; double-entry ledger</span>
+            </div>
+            <div className="metro-flip-face metro-flip-back metro-tile metro-tile-deep !p-5">
+              <span className="text-xs uppercase tracking-wider text-white/65 font-semibold">Impact</span>
+              <span className="text-xs text-white/90">Zero overselling · Audit-ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: 'marquee',
+    title: 'Marquee',
+    category: 'Components',
+    description: 'Smooth infinite horizontal Metro marquee track with edge fade masks and automatic pause-on-hover.',
+    cli: 'node scripts/add.mjs card',
+    cssClasses: ['.metro-marquee', '.metro-marquee-track'],
+    reactCode: `<div className="metro-marquee py-1">
+  <div className="metro-marquee-track">
+    {items.concat(items).map((label, i) => (
+      <Card key={i} className="w-56 shrink-0 p-4">
+        <div className="font-medium">{label}</div>
+      </Card>
+    ))}
+  </div>
+</div>`,
+    htmlCode: `<div class="metro-marquee py-1">
+  <div class="metro-marquee-track">
+    <div class="metro-card w-56 shrink-0 p-4"><div class="text-xs text-[var(--ink-3)] uppercase font-semibold">Frontend</div><div class="font-medium mt-1">Next.js / React</div></div>
+    <div class="metro-card w-56 shrink-0 p-4"><div class="text-xs text-[var(--ink-3)] uppercase font-semibold">Backend</div><div class="font-medium mt-1">Node.js &amp; PostgreSQL</div></div>
+    <div class="metro-card w-56 shrink-0 p-4"><div class="text-xs text-[var(--ink-3)] uppercase font-semibold">Domain</div><div class="font-medium mt-1">Double-Entry Ledger</div></div>
+    <div class="metro-card w-56 shrink-0 p-4"><div class="text-xs text-[var(--ink-3)] uppercase font-semibold">AI</div><div class="font-medium mt-1">Agentic Coding</div></div>
+    <!-- Duplicate items for seamless loop -->
+    <div class="metro-card w-56 shrink-0 p-4"><div class="text-xs text-[var(--ink-3)] uppercase font-semibold">Frontend</div><div class="font-medium mt-1">Next.js / React</div></div>
+    <div class="metro-card w-56 shrink-0 p-4"><div class="text-xs text-[var(--ink-3)] uppercase font-semibold">Backend</div><div class="font-medium mt-1">Node.js &amp; PostgreSQL</div></div>
+    <div class="metro-card w-56 shrink-0 p-4"><div class="text-xs text-[var(--ink-3)] uppercase font-semibold">Domain</div><div class="font-medium mt-1">Double-Entry Ledger</div></div>
+    <div class="metro-card w-56 shrink-0 p-4"><div class="text-xs text-[var(--ink-3)] uppercase font-semibold">AI</div><div class="font-medium mt-1">Agentic Coding</div></div>
+  </div>
+</div>`,
+    renderPreview: () => (
+      <div className="metro-marquee py-1 w-full text-left">
+        <div className="metro-marquee-track">
+          {[0, 1].flatMap((dup) =>
+            [
+              ['Frontend', 'Next.js / React'],
+              ['Backend', 'Node.js & PostgreSQL'],
+              ['Domain', 'Double-Entry Ledger'],
+              ['AI-Native', 'Agentic Coding'],
+            ].map(([cat, name]) => (
+              <Card key={`${dup}-${name}`} className="w-56 shrink-0 p-4">
+                <div className="text-[0.68rem] text-[var(--ink-3)] uppercase font-semibold">{cat}</div>
+                <div className="text-sm font-medium mt-1">{name}</div>
+              </Card>
+            ))
+          )}
+        </div>
+      </div>
+    ),
+  },
   // ---------- BLOCKS ----------
+  {
+    id: 'workflow-pipeline',
+    title: 'AI Workflow Pipeline',
+    category: 'Blocks',
+    description: 'Interactive animated SVG motion graphic illustrating data & agentic coding flow with glowing light packets and clickable route nodes.',
+    cli: 'node scripts/add.mjs workflow-pipeline',
+    cssClasses: ['.metro-flow-dash', '.metro-tile', '.metro-card'],
+    reactCode: `import { WorkflowPipeline } from './templates/WorkflowPipeline';
+
+<WorkflowPipeline />`,
+    htmlCode: `<div class="metro-card p-6 relative overflow-hidden">
+  <div class="metro-eyebrow mb-1">Domain-Driven · Agentic Workflow</div>
+  <h3 class="text-2xl font-light mb-4">From Business Needs to Working Systems</h3>
+  <svg viewBox="0 0 800 180" class="w-full h-auto block">
+    <g stroke="var(--line-strong)" stroke-width="2" fill="none" opacity="0.55">
+      <path d="M 165 55 C 215 55, 225 90, 275 90" />
+      <path d="M 165 125 C 215 125, 225 90, 275 90" />
+      <path d="M 425 90 L 490 90" />
+      <path d="M 620 90 L 700 90" />
+    </g>
+    <g stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-dasharray="8 10" class="metro-flow-dash">
+      <path d="M 165 55 C 215 55, 225 90, 275 90" />
+      <path d="M 165 125 C 215 125, 225 90, 275 90" />
+      <path d="M 425 90 L 490 90" />
+      <path d="M 620 90 L 700 90" />
+    </g>
+    <circle r="4" fill="var(--accent)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M 165 55 C 215 55, 225 90, 275 90" /></circle>
+    <circle r="4" fill="var(--tile-hot)"><animateMotion dur="1.8s" repeatCount="indefinite" path="M 425 90 L 490 90" /></circle>
+    <circle r="4" fill="var(--ok)"><animateMotion dur="2s" repeatCount="indefinite" path="M 620 90 L 700 90" /></circle>
+  </svg>
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 text-xs">
+    <div class="metro-card p-3"><strong>Business Needs</strong><div class="text-[var(--ink-3)]">User &amp; Operations</div></div>
+    <div class="metro-tile metro-tile-accent p-3"><strong>Agentic Coding</strong><div class="text-white/80">Plan, code &amp; iterate</div></div>
+    <div class="metro-tile metro-tile-deep p-3"><strong>Review &amp; QA</strong><div class="text-white/80">Verified build</div></div>
+    <div class="metro-card p-3 border-[var(--ok)] text-[var(--ok)]"><strong>Faster Ship</strong><div>Production ready</div></div>
+  </div>
+</div>`,
+    renderPreview: () => (
+      <div className="w-full text-left">
+        <WorkflowPipeline />
+      </div>
+    ),
+  },
   {
     id: 'start-screen',
     title: 'Windows 8 Start Screen',
