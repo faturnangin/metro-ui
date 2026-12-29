@@ -481,12 +481,14 @@ export const DocsShell: React.FC<{
                     activeEntry.category === 'Blocks' ? (
                       <div className="w-full">{activeEntry.renderPreview(onToast)}</div>
                     ) : (
-                      <Card className="min-h-[260px] p-6 sm:p-10 flex items-center justify-center relative overflow-hidden">
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute -top-16 -right-12 w-56 h-56 rounded-full opacity-18 blur-3xl"
-                          style={{ backgroundColor: 'var(--accent)' }}
-                        />
+                      <Card className="min-h-[260px] p-6 sm:p-10 flex items-center justify-center relative z-20 overflow-visible">
+                        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[var(--r-page)]">
+                          <div
+                            aria-hidden="true"
+                            className="absolute -top-16 -right-12 w-56 h-56 rounded-full opacity-18 blur-3xl"
+                            style={{ backgroundColor: 'var(--accent)' }}
+                          />
+                        </div>
                         <div className="relative z-10 w-full flex justify-center">
                           {activeEntry.renderPreview(onToast)}
                         </div>
