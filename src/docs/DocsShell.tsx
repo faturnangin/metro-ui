@@ -234,7 +234,7 @@ export const DocsShell: React.FC<{
                   </button>
                 ))}
                 <a
-                  href="/html/starter.html"
+                  href="./html/starter.html"
                   className="metro-nav-row !py-1.5 !text-[0.86rem] no-underline"
                 >
                   <span>Plain HTML Starter</span>

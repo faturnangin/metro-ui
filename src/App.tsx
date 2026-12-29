@@ -101,7 +101,7 @@ function IntroPage({
           <Button variant="secondary" onClick={() => onSelect('catchup-demo')}>
             Explore Catchup Block
           </Button>
-          <a href="/html/starter.html" className="metro-btn metro-btn-ghost">
+          <a href="./html/starter.html" className="metro-btn metro-btn-ghost">
             Plain HTML Starter
           </a>
         </div>
