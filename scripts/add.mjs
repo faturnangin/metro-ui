@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Metro UI — shadcn-style copy-paste component CLI
+ * Metro UI — Copy-paste component CLI
  * Usage:
  *   node scripts/add.mjs list
  *   node scripts/add.mjs button card tile [targetDir]

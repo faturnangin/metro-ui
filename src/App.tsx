@@ -46,10 +46,9 @@ function IntroPage({
         </h1>
 
         <p className="metro-lead max-w-2xl">
-          Beautifully designed, copy-and-paste Metro components inspired by{' '}
-          <strong className="text-[var(--ink)] font-medium">shadcn/ui</strong> and{' '}
-          <strong className="text-[var(--ink)] font-medium">Unswitch</strong>. Supports Flat, Flat
-          3D, frosted background blur, Light/Dark themes, and zero-dependency Plain HTML.
+          Beautifully designed, copy-and-paste UI components inspired by{' '}
+          <strong className="text-[var(--ink)] font-medium">Metro / Swiss</strong> design. Supports
+          Flat, Flat 3D, frosted background blur, Light/Dark themes, and zero-dependency Plain HTML.
         </p>
 
         {/* Inline Live Material Controls */}

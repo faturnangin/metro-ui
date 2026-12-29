@@ -1,6 +1,6 @@
 # metro/ui
 
-> A modern **Metro / Swiss-editorial** UI component library inspired by **shadcn/ui** and **Unswitch**, built with **Tailwind CSS v4** and **Inter Variable** — compatible with both **React** and **Plain HTML**.
+> A modern UI component library inspired by **Metro / Swiss** design, built with **Tailwind CSS v4** and **Inter Variable** — compatible with both **React** and **Plain HTML**.
 
 **Live Documentation:** [https://faturnangin.github.io/metro-ui/](https://faturnangin.github.io/metro-ui/)  
 **Plain HTML Starter:** [https://faturnangin.github.io/metro-ui/html/starter.html](https://faturnangin.github.io/metro-ui/html/starter.html)
