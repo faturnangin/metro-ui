@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Github } from 'lucide-react';
 import {
   Button,
   Card,
   IconCheck,
   IconCopy,
+  IconGithub,
   IconGrid,
   IconMenu,
   IconMoon,
@@ -345,7 +345,7 @@ export const DocsShell: React.FC<{
                 aria-label="GitHub repository"
                 title="View source on GitHub"
               >
-                <Github size={17} />
+                <IconGithub size={17} />
               </a>
 
               <Button variant="icon" onClick={toggleTheme} aria-label="Toggle light or dark mode">

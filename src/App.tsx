@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Github } from 'lucide-react';
 import {
   Badge,
   Button,
   Card,
   IconArrowRight,
   IconCopy,
+  IconGithub,
   METRO_PALETTES,
   ThemeProvider,
   Tile,
@@ -111,7 +111,7 @@ function IntroPage({
             rel="noreferrer"
             className="metro-btn metro-btn-ghost"
           >
-            <Github size={15} />
+            <IconGithub size={15} />
             GitHub
           </a>
         </div>
