@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Github } from 'lucide-react';
 import {
   Button,
   Card,
@@ -335,6 +336,17 @@ export const DocsShell: React.FC<{
                   <span className="text-[var(--ink-3)] text-[0.68rem]">▾</span>
                 </button>
               </div>
+
+              <a
+                href="https://github.com/faturnangin/metro-ui"
+                target="_blank"
+                rel="noreferrer"
+                className="metro-btn-icon"
+                aria-label="GitHub repository"
+                title="View source on GitHub"
+              >
+                <Github size={17} />
+              </a>
 
               <Button variant="icon" onClick={toggleTheme} aria-label="Toggle light or dark mode">
                 {theme === 'light' ? <IconMoon size={17} /> : <IconSun size={17} />}
